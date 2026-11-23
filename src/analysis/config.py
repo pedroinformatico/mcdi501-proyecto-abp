@@ -1,0 +1,22 @@
+"""Rutas y parámetros compartidos del proyecto.
+
+Centraliza las ubicaciones de datos y evidencias para que notebooks, scripts y
+pruebas usen las mismas rutas, sin depender del directorio desde donde se ejecuten.
+"""
+
+from pathlib import Path
+
+# Raíz del repositorio: src/analysis/config.py -> subir tres niveles.
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+DATA_DIR = PROJECT_ROOT / "data"
+RAW_DATA_DIR = DATA_DIR / "raw"  # copia del dataset original: nunca se modifica
+PROCESSED_DATA_DIR = DATA_DIR / "processed"  # salidas del análisis: se regeneran
+EVIDENCE_DIR = PROJECT_ROOT / "docs" / "evidencias"  # logs de ejecución
+
+# Semilla única para que el remuestreo y las simulaciones sean reproducibles.
+RANDOM_SEED = 42
+
+# Niveles por defecto de la inferencia; cada prueba justifica el suyo en el notebook.
+CONFIDENCE_LEVEL = 0.95
+SIGNIFICANCE_LEVEL = 0.05
