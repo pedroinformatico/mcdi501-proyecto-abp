@@ -1,0 +1,23 @@
+[19:36:25] Ejecución completa del proyecto · Python 3.14.6
+[19:36:25] == Entorno: scripts/check_environment.py
+[19:36:25]    Python 3.14.6 (ok)
+[19:36:25]      ok  numpy==2.5.4 (instalado: 2.5.4)
+[19:36:25]      ok  pandas==3.1.0 (instalado: 3.1.0)
+[19:36:25]      ok  matplotlib==3.11.2 (instalado: 3.11.2)
+[19:36:25]      ok  scipy==1.18.1 (instalado: 1.18.1)
+[19:36:25]      ok  jupyterlab==4.6.5 (instalado: 4.6.5)
+[19:36:25]      ok  ipykernel==7.4.0 (instalado: 7.4.0)
+[19:36:25]      ok  nbconvert==7.17.2 (instalado: 7.17.2)
+[19:36:25]      ok  nbclient==0.11.0 (instalado: 0.11.0)
+[19:36:25]      ok  nbformat==5.11.1 (instalado: 5.11.1)
+[19:36:25]      ok  pytest==9.2.0 (instalado: 9.2.0)
+[19:36:25]    Entorno verificado: todas las dependencias coinciden.
+[19:36:25]    -> OK (0.1 s)
+[19:36:25] == Pruebas: -m pytest -q
+[19:36:26]    ...........                                                              [100%]
+[19:36:26]    11 passed in 0.40s
+[19:36:26]    -> OK (0.7 s)
+[19:36:26] == Notebook F2/F2_01_carga_y_calidad.ipynb
+[19:36:29]    -> OK: 8 celdas de código ejecutadas (2.7 s)
+
+[19:36:29] Resumen: 3/3 pasos correctos
