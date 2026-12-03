@@ -67,7 +67,7 @@ Reglas:
 - **Para qué la usé:**
   - Armar la estructura del repositorio, el entorno reproducible y la ejecución automática.
   - Comparar las diez bases de datos del curso: tamaño, tipos de variables, faltantes y balance de la variable objetivo.
-  - Escribir el código de carga, del reporte de calidad, de la estadística descriptiva y de la inferencia, con sus pruebas, y los notebooks `S1_01` y `S1_02`.
+  - Escribir el código de carga, del reporte de calidad, de la estadística descriptiva y de la inferencia, con sus pruebas, y las secciones 1, 3 y 4 del notebook de la Sumativa 1.
   - Migrar el informe final del equipo a la plantilla LaTeX del docente y comprobar sus cifras contra los datos.
   - Ordenar la documentación técnica (README, registro de decisiones y registro de cambios).
 - **Qué hice yo:** elegí el conjunto de datos con el equipo; definí la estructura del proyecto y el flujo de trabajo en ramas; revisé y uní los aportes del equipo; y decidí qué se aceptaba en cada cambio.
