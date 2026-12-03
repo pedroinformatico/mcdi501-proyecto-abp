@@ -2,6 +2,12 @@
 
 Cambios del proyecto por fase, del más reciente al más antiguo, con el commit donde se pueden verificar.
 
+## [F2] 2026-12-02 · Informe de la Sumativa 1
+
+### Agregado
+- Informe final del equipo (PR #1) y su migración a LaTeX sobre la plantilla del docente, en `F2/informe/`.
+- Decisiones del 2-dic en `docs/decisiones.md` y declaraciones de uso de IA.
+
 ## [F2] 2026-12-02 · Descriptiva e inferencia
 
 ### Agregado

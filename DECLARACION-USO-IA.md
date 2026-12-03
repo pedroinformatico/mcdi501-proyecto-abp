@@ -44,12 +44,11 @@ Reglas:
 
 ### Pedro Hernández
 
-> Borrador al 24-nov-2026: revisar y completar antes de la entrega de la Sumativa 1.
-
 - **Para qué la usé:**
   - Armar la estructura del repositorio, el entorno reproducible y la ejecución automática.
   - Comparar las diez bases de datos del curso: tamaño, tipos de variables, faltantes y balance de la variable objetivo.
-  - Escribir el código de carga y del reporte de calidad de los datos, con sus pruebas, y el notebook que los muestra.
+  - Escribir el código de carga, del reporte de calidad, de la estadística descriptiva y de la inferencia, con sus pruebas, y los notebooks `F2_01` y `F2_02`.
+  - Migrar el informe final del equipo a la plantilla LaTeX del docente y comprobar sus cifras contra los datos.
   - Ordenar la documentación técnica (README, registro de decisiones y registro de cambios).
-- **Qué hice yo:** elegí el conjunto de datos con el equipo; definí la estructura del proyecto y el flujo de trabajo en ramas; y decidí qué se aceptaba en cada cambio.
-- **Cómo lo validé:** _(completar: ejecución del proyecto completo en mi equipo, revisión de los resultados contra los datos originales y revisión de cada cambio antes de subirlo)._
+- **Qué hice yo:** elegí el conjunto de datos con el equipo; definí la estructura del proyecto y el flujo de trabajo en ramas; revisé y uní los aportes del equipo; y decidí qué se aceptaba en cada cambio.
+- **Cómo lo validé:** ejecuté el proyecto completo en mi equipo (`scripts/run_all.py`, 22 pruebas), comparé las cifras del informe con las salidas de los notebooks y con `F2/resultados_f2.json`, y revisé cada cambio antes de subirlo.
