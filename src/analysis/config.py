@@ -13,6 +13,7 @@ DATA_DIR = PROJECT_ROOT / "data"
 RAW_DATA_DIR = DATA_DIR / "raw"  # copia del dataset original: nunca se modifica
 PROCESSED_DATA_DIR = DATA_DIR / "processed"  # salidas del análisis: se regeneran
 EVIDENCE_DIR = PROJECT_ROOT / "docs" / "evidencias"  # logs de ejecución
+FIGURES_DIR = PROJECT_ROOT / "F2" / "figuras"  # figuras que cita el informe
 
 # Semilla única para que el remuestreo y las simulaciones sean reproducibles.
 RANDOM_SEED = 42
@@ -26,3 +27,16 @@ RAW_DATASET_PATH = RAW_DATA_DIR / "framingham.csv"
 # Huella del archivo original: si cambia, la carga se detiene.
 RAW_DATASET_SHA256 = "40921748dbdf6587045b9822414199a1ae3349358b63b975ab2208aa3cccc45b"
 TARGET_COLUMN = "TenYearCHD"  # enfermedad coronaria a diez años (1 = sí)
+
+# Variables numéricas del análisis descriptivo, en el orden de las tablas.
+NUMERIC_COLUMNS = ["age", "cigsPerDay", "totChol", "sysBP", "diaBP", "BMI", "heartRate", "glucose"]
+# Variables categóricas (binarias y la ordinal de educación).
+CATEGORICAL_COLUMNS = [
+    "male",
+    "education",
+    "currentSmoker",
+    "BPMeds",
+    "prevalentStroke",
+    "prevalentHyp",
+    "diabetes",
+]
