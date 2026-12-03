@@ -2,7 +2,7 @@
 
 Proyecto del ramo MCDI501 del Magíster en Ciencia de Datos e Inteligencia Artificial (UNAB, 2026). Aplica estadística descriptiva, inferencia, simulación y modelamiento a uno de los conjuntos de datos que entrega el curso, para apoyar una decisión bajo incertidumbre.
 
-**Estado:** estructura y entorno listos. Dataset y equipo por definir.
+**Estado:** dataset de Framingham seleccionado e integrado en F2; equipo por confirmar. El análisis inferencial de la Sumativa 1 sigue pendiente.
 
 ## Entregas
 
@@ -27,6 +27,8 @@ changelog.md         cambios por fase, con sus commits
 ```
 
 Los notebooks no contienen lógica propia: importan todo de `analysis`. Así la misma función la usan el notebook, la prueba y la integración continua.
+
+En F2 está integrado el notebook de análisis exploratorio de Framingham, las funciones reutilizables y sus pruebas automatizadas. La procedencia y licencia del dataset aún deben confirmarse.
 
 ## Instalación
 
