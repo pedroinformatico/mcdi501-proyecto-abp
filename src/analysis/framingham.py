@@ -5,10 +5,10 @@ from matplotlib.colors import LinearSegmentedColormap
 import numpy as np
 import pandas as pd
 
-from analysis.config import PROCESSED_DATA_DIR, RAW_DATA_DIR
+from analysis.config import PROJECT_ROOT, RAW_DATA_DIR
 
 DATOS = RAW_DATA_DIR / "framingham.csv"
-CARPETA = PROCESSED_DATA_DIR / "informe_grupal"
+CARPETA = PROJECT_ROOT / "S1" / "informe"  # las figuras quedan en S1/informe/figuras, donde las lee el informe
 OBJETIVO = "TenYearCHD"
 NUM = ["age", "cigsPerDay", "totChol", "sysBP", "diaBP", "BMI", "heartRate", "glucose"]
 CAT = ["male", "education", "currentSmoker", "BPMeds", "prevalentStroke", "prevalentHyp", "diabetes", OBJETIVO]
