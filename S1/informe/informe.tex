@@ -199,7 +199,7 @@ Entre los 4.238 registros del CSV analizado, 644 presentaron un evento coronario
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.86\textwidth]{fig/01_desenlace_y_faltantes.png}
+\includegraphics[width=0.86\textwidth]{figuras/01_desenlace_y_faltantes.png}
 \caption{La clase con evento representa el 15,2\,\% de la muestra y la glucosa concentra la mayor proporción de faltantes (9,16\,\%).}\label{fig:desenlace}
 \end{figure}
 
@@ -226,7 +226,7 @@ La Tabla~\ref{tab:categoricas} muestra el conteo y porcentaje de cada categoría
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.86\textwidth]{fig/02_distribuciones.png}
+\includegraphics[width=0.86\textwidth]{figuras/02_distribuciones.png}
 \caption{Colesterol total, presión sistólica e IMC presentan asimetría positiva y sus medias superan las medianas.}\label{fig:distribuciones}
 \end{figure}
 
@@ -236,7 +236,7 @@ La Figura~\ref{fig:correlaciones} muestra correlaciones de Pearson calculadas po
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.56\textwidth]{fig/03_correlaciones.png}
+\includegraphics[width=0.56\textwidth]{figuras/03_correlaciones.png}
 \caption{Las dos presiones se correlacionan entre sí y la edad muestra la mayor correlación con el desenlace entre las variables numéricas.}\label{fig:correlaciones}
 \end{figure}
 
@@ -244,7 +244,7 @@ La Figura~\ref{fig:edad} muestra la proporción de eventos dentro de cada tramo 
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.82\textwidth]{fig/04_eventos_por_edad_y_tabaquismo.png}
+\includegraphics[width=0.82\textwidth]{figuras/04_eventos_por_edad_y_tabaquismo.png}
 \caption{La proporción de eventos aumenta por tramo de edad y es similar entre las categorías de tabaquismo actual.}\label{fig:edad}
 \end{figure}
 
@@ -290,7 +290,7 @@ Se contrasta si la presión sistólica media difiere entre quienes desarrollaron
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.5\textwidth]{fig/05_presion_por_grupo.png}
+\includegraphics[width=0.5\textwidth]{figuras/05_presion_por_grupo.png}
 \caption{Presión sistólica según enfermedad coronaria a diez años. El rombo marca la media.}\label{fig:presion}
 \end{figure}
 
@@ -325,7 +325,7 @@ Se contrasta la independencia entre ser fumador actual y desarrollar enfermedad 
 \section{Notebook y repositorio GitHub}
 \guia{(6 pts, junto al informe) Notebook reproducible, documentado y coherente con el informe; repositorio GitHub enlazado en el informe.}
 
-Todo el análisis se realizó en Python con \var{pandas} (McKinney, 2010), NumPy, SciPy (Virtanen et al., 2020) y \var{matplotlib}. El repositorio separa la lógica del análisis, que vive en el paquete \var{src/analysis} con pruebas automatizadas, de los notebooks, que solo llaman a esas funciones. El notebook de esta entrega, \var{S1/S1\_02\_descriptiva\_e\_inferencia.ipynb}, sigue el mismo orden del informe y genera sus tablas y figuras. Para la reproducibilidad, las versiones de las librerías están fijadas en \var{requirements.txt}, la semilla es 42 y el script \var{scripts/run\_all.py} ejecuta las pruebas y los notebooks de principio a fin; la integración continua de GitHub repite esa ejecución en cada cambio. El repositorio está enlazado en la portada.
+Todo el análisis se realizó en Python con \var{pandas} (McKinney, 2010), NumPy, SciPy (Virtanen et al., 2020) y \var{matplotlib}. El repositorio separa la lógica del análisis, que vive en el paquete \var{src/analysis} con pruebas automatizadas, de los notebooks, que solo llaman a esas funciones. Los notebooks de esta entrega están en la carpeta \var{S1/} y siguen el orden del informe: \var{S1\_01\_carga\_y\_calidad} (carga y calidad), \var{S1\_03\_analisis\_exploratorio} (análisis exploratorio y figuras 1 a 4) y \var{S1\_02\_descriptiva\_e\_inferencia} (estimación y pruebas de hipótesis). Para la reproducibilidad, las versiones de las librerías están fijadas en \var{requirements.txt}, la semilla es 42 y el script \var{scripts/run\_all.py} ejecuta las pruebas y los notebooks de principio a fin; la integración continua de GitHub repite esa ejecución en cada cambio. El repositorio está enlazado en la portada.
 
 \textbf{Uso de inteligencia artificial.} Detallado por integrante en \var{DECLARACION-USO-IA.md}. Los tres usaron asistentes de IA generativa: Pedro, para la estructura del repositorio, el código de carga y calidad, y la composición del informe en LaTeX; Felipe, para el código y el notebook exploratorio; Cristián, para estudiar los conceptos, el borrador de estimación y pruebas, y el del informe. El equipo revisó los procedimientos y las cifras.
 
