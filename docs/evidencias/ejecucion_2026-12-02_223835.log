@@ -1,0 +1,23 @@
+[22:38:35] Ejecución completa del proyecto · Python 3.14.6
+[22:38:35] == Entorno: scripts/check_environment.py
+[22:38:35]    Python 3.14.6 (ok)
+[22:38:35]      ok  numpy==2.5.4 (instalado: 2.5.4)
+[22:38:35]      ok  pandas==3.1.0 (instalado: 3.1.0)
+[22:38:35]      ok  matplotlib==3.11.2 (instalado: 3.11.2)
+[22:38:35]      ok  scipy==1.18.1 (instalado: 1.18.1)
+[22:38:35]      ok  jupyterlab==4.6.5 (instalado: 4.6.5)
+[22:38:35]      ok  ipykernel==7.4.0 (instalado: 7.4.0)
+[22:38:35]      ok  nbconvert==7.17.2 (instalado: 7.17.2)
+[22:38:35]      ok  nbclient==0.11.0 (instalado: 0.11.0)
+[22:38:35]      ok  nbformat==5.11.1 (instalado: 5.11.1)
+[22:38:35]      ok  pytest==9.2.0 (instalado: 9.2.0)
+[22:38:35]    Entorno verificado: todas las dependencias coinciden.
+[22:38:35]    -> OK (0.1 s)
+[22:38:35] == Pruebas: -m pytest -q
+[22:38:39]    ..........................                                               [100%]
+[22:38:39]    26 passed in 2.71s
+[22:38:39]    -> OK (3.6 s)
+[22:38:39] == Notebook S1/Sumativa1_Framingham.ipynb
+[22:38:44]    -> OK: 26 celdas de código ejecutadas (5.1 s)
+
+[22:38:44] Resumen: 3/3 pasos correctos
