@@ -40,7 +40,6 @@ Reglas:
 
 ### Felipe Contreras
 
-Felipe Contreras
 **Para qué la usé**: 
 - Revisar el enunciado, la rúbrica y el ejemplo docente para orientar mi parte del análisis exploratorio.
 - Desarrollar y organizar el código y el notebook de Framingham.
