@@ -1,0 +1,102 @@
+{
+  "intervalos": {
+    "Presión sistólica media (mmHg)": {
+      "n": 4238,
+      "estimación": 132.35240679565834,
+      "IC 95 % inf.": 131.6887160253133,
+      "IC 95 % sup.": 133.01609756600337,
+      "amplitud": 1.3273815406900553
+    },
+    "Colesterol total medio (mg/dL)": {
+      "n": 4188,
+      "estimación": 236.72158548233045,
+      "IC 95 % inf.": 235.37072329581974,
+      "IC 95 % sup.": 238.07244766884116,
+      "amplitud": 2.7017243730214204
+    },
+    "IMC medio (kg/m²)": {
+      "n": 4219,
+      "estimación": 25.80200758473572,
+      "IC 95 % inf.": 25.678856014875183,
+      "IC 95 % sup.": 25.925159154596255,
+      "amplitud": 0.24630313972107132
+    },
+    "Proporción con EC a diez años": {
+      "n": 4238,
+      "estimación": 0.1519584709768759,
+      "IC 95 % inf.": 0.14146612596495198,
+      "IC 95 % sup.": 0.16308119655092743,
+      "amplitud": 0.02161507058597545
+    }
+  },
+  "welch_presion_sistolica": {
+    "n_a": 644,
+    "n_b": 3594,
+    "mean_a": 143.6187888198758,
+    "mean_b": 130.33361157484697,
+    "difference": 13.28517724502882,
+    "statistic": 12.015100860431446,
+    "degrees_of_freedom": 783.9163199563274,
+    "p_value": 1.2096163396951798e-30,
+    "difference_low": 11.114680829976429,
+    "difference_high": 15.45567366008121,
+    "cohen_d": 0.6173898104017582,
+    "reject_null": true
+  },
+  "mann_whitney_presion_sistolica": {
+    "statistic": 1519242.5,
+    "p_value": 9.824997369701064e-37,
+    "superiority": 0.6563918210820657,
+    "reject_null": true
+  },
+  "supuestos_presion_sistolica": {
+    "shapiro_w_a": 0.950031951071865,
+    "shapiro_p_a": 6.050869104411363e-14,
+    "shapiro_w_b": 0.9418266717105767,
+    "shapiro_p_b": 1.898739625859401e-35,
+    "skew_a": 0.9987333428935398,
+    "skew_b": 1.0567090951818106,
+    "levene_statistic": 65.21108086131109,
+    "levene_p": 8.692325356474459e-16,
+    "variance_ratio": 1.7025408016274728
+  },
+  "ji_cuadrado_sexo": {
+    "n": 4238,
+    "statistic": 33.13876412178594,
+    "degrees_of_freedom": 1,
+    "p_value": 8.58108012946239e-09,
+    "min_expected": 276.41245870693723,
+    "cramers_v": 0.08842756735157484,
+    "reject_null": true
+  },
+  "riesgo_relativo_sexo": {
+    "risk_reference": 0.12443158329888383,
+    "risk_exposed": 0.188565145684442,
+    "risk_difference": 0.06413356238555816,
+    "risk_ratio": 1.5154122505337715,
+    "low": 1.3143507067036662,
+    "high": 1.747230991968108
+  },
+  "ji_cuadrado_tabaquismo": {
+    "n": 4238,
+    "statistic": 1.6042792098599596,
+    "degrees_of_freedom": 1,
+    "p_value": 0.20529783701529145,
+    "min_expected": 318.2010382255781,
+    "cramers_v": 0.019456266284899798,
+    "reject_null": false
+  },
+  "edad_media_por_tabaquismo": {
+    "No fuma": 51.3955223880597,
+    "Fuma": 47.73113658070678
+  },
+  "faltantes_vs_objetivo": {
+    "n": 4238,
+    "statistic": 0.032041456328316474,
+    "degrees_of_freedom": 1,
+    "p_value": 0.8579367008290819,
+    "min_expected": 88.43983010854177,
+    "cramers_v": 0.0027496387994080454,
+    "reject_null": false
+  }
+}

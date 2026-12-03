@@ -2,6 +2,19 @@
 
 Cambios del proyecto por fase, del más reciente al más antiguo, con el commit donde se pueden verificar.
 
+## [F2] 2026-12-02 · Descriptiva e inferencia
+
+### Agregado
+- `analysis.descriptive`: medidas resumen, frecuencias y tasas por grupo con intervalo de Wilson.
+- `analysis.inference`: intervalos de confianza (t y Wilson), t de Welch, Mann-Whitney, ji-cuadrado, riesgo relativo y verificación de supuestos.
+- `analysis.figures`: las cinco figuras del informe con un estilo común.
+- Notebook `F2/F2_02_descriptiva_e_inferencia.ipynb`, figuras en `F2/figuras/` y cifras clave en `F2/resultados_f2.json`.
+- Once pruebas nuevas (22 en total).
+- Prueba de tabaquismo y enfermedad coronaria, con la tasa por tramo de edad (confusión por edad), y correlaciones de Pearson con la variable objetivo.
+
+### Decidido
+- Casos disponibles sin imputar, Spearman para el análisis bivariado, t de Welch y ji-cuadrado con α = 0,05 y tamaño del efecto (ver `docs/decisiones.md`).
+
 ## [F2] 2026-11-24 · Dataset y carga
 
 ### Agregado
