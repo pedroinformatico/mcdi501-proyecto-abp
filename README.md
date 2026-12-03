@@ -2,21 +2,20 @@
 
 Proyecto del ramo MCDI501 del Magíster en Ciencia de Datos e Inteligencia Artificial (UNAB, 2026). Aplica estadística descriptiva, inferencia, simulación y modelamiento a uno de los conjuntos de datos que entrega el curso, para apoyar una decisión bajo incertidumbre.
 
-**Estado:** Grupo 5. Dataset: Framingham Heart Study (riesgo de enfermedad coronaria a diez años). Sumativa 1 lista: carga y calidad, análisis exploratorio, intervalos y pruebas de hipótesis en `F2/`, con el informe en `F2/informe/`.
+**Estado:** Grupo 5. Dataset: Framingham Heart Study (riesgo de enfermedad coronaria a diez años). Sumativa 1 lista: carga y calidad, análisis exploratorio, intervalos y pruebas de hipótesis en `S1/`, con el informe en `S1/informe/`.
 
 ## Entregas
 
-| Entrega | Fase | Qué contiene | Fecha |
+| Entrega | Carpeta | Qué contiene | Fecha |
 |---|---|---|---|
-| Formativa 1 | F1 | Ficha descriptiva del problema | 13-dic |
-| Sumativa 1 | F2 | Análisis exploratorio, intervalos de confianza y pruebas de hipótesis | 29-nov |
-| Sumativa 2 | F3 | *Bootstrap*, pruebas de permutación, simulación Monte Carlo y robustez | 6-dic |
-| Sumativa 3 | F3 y F4 | Imputación de faltantes, regresión logística, informe final y video | 13-dic |
+| Sumativa 1 | `S1/` | Análisis exploratorio, intervalos de confianza y pruebas de hipótesis, con su informe | 2-dic |
+| Sumativa 2 | `S2/` | *Bootstrap*, pruebas de permutación, simulación Monte Carlo y robustez | 9-dic |
+| Sumativa 3 | `S3/` | Imputación de faltantes, regresión logística, informe final y video | 13-dic |
 
 ## Estructura
 
 ```
-F1/ a F4/            notebooks por fase: texto, llamadas a funciones, tablas y figuras
+S1/, S2/ y S3/       una carpeta por sumativa: notebooks, figuras, resultados e informe
 src/analysis/        funciones del análisis, probadas con pytest
 tests/               pruebas automatizadas
 scripts/             verificación del entorno y ejecución completa
@@ -48,7 +47,7 @@ python scripts/check_environment.py
 python scripts/run_all.py
 ```
 
-Verifica el entorno, corre las pruebas y ejecuta los notebooks de F1 a F4 en orden, guardando sus salidas. Cada corrida deja un registro con fecha y hora en `docs/evidencias/`. Opciones: `--skip-notebooks` y `--no-log`.
+Verifica el entorno, corre las pruebas y ejecuta los notebooks de S1 a S3 en orden, guardando sus salidas. Cada corrida deja un registro con fecha y hora en `docs/evidencias/`. Opciones: `--skip-notebooks` y `--no-log`.
 
 La integración continua (`.github/workflows/ejecucion.yml`) repite esta ejecución en un equipo limpio en cada `push` y en cada *pull request*.
 

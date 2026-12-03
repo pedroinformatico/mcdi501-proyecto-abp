@@ -13,7 +13,7 @@ DATA_DIR = PROJECT_ROOT / "data"
 RAW_DATA_DIR = DATA_DIR / "raw"  # copia del dataset original: nunca se modifica
 PROCESSED_DATA_DIR = DATA_DIR / "processed"  # salidas del análisis: se regeneran
 EVIDENCE_DIR = PROJECT_ROOT / "docs" / "evidencias"  # logs de ejecución
-FIGURES_DIR = PROJECT_ROOT / "F2" / "figuras"  # figuras que cita el informe
+FIGURES_DIR = PROJECT_ROOT / "S1" / "figuras"  # figuras que cita el informe
 
 # Semilla única para que el remuestreo y las simulaciones sean reproducibles.
 RANDOM_SEED = 42

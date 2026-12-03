@@ -1,6 +1,6 @@
 % Informe de la Sumativa 1 de MCDI501 (Grupo 5), sobre la plantilla LaTeX del docente.
 % Texto base: informe final del equipo (docs/S1_MCDI501_Grupo5_final.pdf), migrado desde Word.
-% Cifras verificadas contra data/raw/framingham.csv y F2/resultados_f2.json del repositorio.
+% Cifras verificadas contra data/raw/framingham.csv y S1/resultados_s1.json del repositorio.
 % Compilar: tectonic informe.tex   (o pdflatex informe.tex, dos pasadas)
 \documentclass[11pt,a4paper]{article}
 
@@ -325,7 +325,7 @@ Se contrasta la independencia entre ser fumador actual y desarrollar enfermedad 
 \section{Notebook y repositorio GitHub}
 \guia{(6 pts, junto al informe) Notebook reproducible, documentado y coherente con el informe; repositorio GitHub enlazado en el informe.}
 
-Todo el análisis se realizó en Python con \var{pandas} (McKinney, 2010), NumPy, SciPy (Virtanen et al., 2020) y \var{matplotlib}. El repositorio separa la lógica del análisis, que vive en el paquete \var{src/analysis} con pruebas automatizadas, de los notebooks, que solo llaman a esas funciones. El notebook de esta entrega, \var{F2/F2\_02\_descriptiva\_e\_inferencia.ipynb}, sigue el mismo orden del informe y genera sus tablas y figuras. Para la reproducibilidad, las versiones de las librerías están fijadas en \var{requirements.txt}, la semilla es 42 y el script \var{scripts/run\_all.py} ejecuta las pruebas y los notebooks de principio a fin; la integración continua de GitHub repite esa ejecución en cada cambio. El repositorio está enlazado en la portada.
+Todo el análisis se realizó en Python con \var{pandas} (McKinney, 2010), NumPy, SciPy (Virtanen et al., 2020) y \var{matplotlib}. El repositorio separa la lógica del análisis, que vive en el paquete \var{src/analysis} con pruebas automatizadas, de los notebooks, que solo llaman a esas funciones. El notebook de esta entrega, \var{S1/S1\_02\_descriptiva\_e\_inferencia.ipynb}, sigue el mismo orden del informe y genera sus tablas y figuras. Para la reproducibilidad, las versiones de las librerías están fijadas en \var{requirements.txt}, la semilla es 42 y el script \var{scripts/run\_all.py} ejecuta las pruebas y los notebooks de principio a fin; la integración continua de GitHub repite esa ejecución en cada cambio. El repositorio está enlazado en la portada.
 
 \textbf{Uso de inteligencia artificial.} Detallado por integrante en \var{DECLARACION-USO-IA.md}. Los tres usaron asistentes de IA generativa: Pedro, para la estructura del repositorio, el código de carga y calidad, y la composición del informe en LaTeX; Felipe, para el código y el notebook exploratorio; Cristián, para estudiar los conceptos, el borrador de estimación y pruebas, y el del informe. El equipo revisó los procedimientos y las cifras.
 
