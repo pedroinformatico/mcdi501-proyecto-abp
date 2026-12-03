@@ -41,27 +41,26 @@ Reglas:
 ### Felipe Contreras
 
 **Para qué la usé**: 
-- Revisar el enunciado, la rúbrica y el ejemplo docente para orientar mi parte del análisis exploratorio.
-- Desarrollar y organizar el código y el notebook de Framingham.
-- Generar tablas descriptivas y gráficos a partir de framingham.csv.
-- Entender e interpretar los histogramas, los boxplots, la matriz de correlaciones y las comparaciones por edad y tabaquismo.
-- Redactar y revisar mi aporte a la sección 2 del informe grupal, incluidas las frases de lectura de las figuras.
-- Ejecutar pruebas automatizadas y comprobar que las tablas y figuras del notebook coincidieran con las del Word.
-
+ - Revisar el enunciado, la rúbrica y el ejemplo docente para orientar mi parte del análisis exploratorio.
+ - Desarrollar y organizar el código y el notebook de Framingham.
+ - Generar tablas descriptivas y gráficos a partir de framingham.csv.
+ - Entender e interpretar los histogramas, los boxplots, la matriz de correlaciones y las comparaciones por edad y tabaquismo.
+ - Redactar y revisar mi aporte a la sección 2 del informe grupal, incluidas las frases de lectura de las figuras.
+ - Ejecutar pruebas automatizadas y comprobar que las tablas y figuras del notebook coincidieran con las del Word.
 
 - **Qué hice yo**:
-- Delimité mi aporte a la sección de análisis exploratorio de Framingham.
-- Proporcioné el archivo framingham.csv, la rúbrica, el ejemplo docente y el borrador grupal.
-- Indiqué las comparaciones que debía incluir mi sección, en especial la correlación entre ambas presiones y los eventos por tramo de edad y tabaquismo.
-- Revisé la interpretación de los gráficos y pedí aclaraciones sobre los boxplots, los porcentajes por grupo y la matriz de correlaciones.
-- Decidí qué contenido integrar en el informe y solicité comprobar que las tablas y figuras coincidieran con las del notebook.
+ - Delimité mi aporte a la sección de análisis exploratorio de Framingham.
+ - Proporcioné el archivo framingham.csv, la rúbrica, el ejemplo docente y el borrador grupal.
+ - Indiqué las comparaciones que debía incluir mi sección, en especial la correlación entre ambas presiones y los eventos por tramo de edad y tabaquismo.
+ - Revisé la interpretación de los gráficos y pedí aclaraciones sobre los boxplots, los porcentajes por grupo y la matriz de correlaciones.
+ - Decidí qué contenido integrar en el informe y solicité comprobar que las tablas y figuras coincidieran con las del notebook.
 
 
-**Cómo lo validé**: 
-- Pedí que se ejecutara el notebook completo con framingham.csv y revisé el resultado de la ejecución, que terminó sin errores.
-- Verifiqué en el registro de ejecución que las cuatro pruebas automatizadas pasaron.
-- Solicité cotejar los valores de las tablas 3 y 4 del notebook con los del informe grupal. La comparación confirmó que coincidían.
-- Pedí comprobar que las cuatro figuras del notebook siguieran el mismo orden y tuvieran las mismas frases de lectura que las del Word.
+- **Cómo lo validé**: 
+ - Pedí que se ejecutara el notebook completo con framingham.csv y revisé el resultado de la ejecución, que terminó sin errores.
+ - Verifiqué en el registro de ejecución que las cuatro pruebas automatizadas pasaron.
+ - Solicité cotejar los valores de las tablas 3 y 4 del notebook con los del informe grupal. La comparación confirmó que coincidían.
+ - Pedí comprobar que las cuatro figuras del notebook siguieran el mismo orden y tuvieran las mismas frases de lectura que las del Word.
 
 
 ### Pedro Hernández
