@@ -7,6 +7,17 @@ Cambios del proyecto por fase, del más reciente al más antiguo, con el commit 
 ### Cambiado
 - Las carpetas por fase pasan a ser `S1/`, `S2/` y `S3/`, como pide el docente para la Sumativa 2. `F2/` es ahora `S1/`; los notebooks y el archivo de resultados llevan el prefijo `S1_`.
 
+## [S1] 2026-12-02 · Lista de verificación del docente
+
+### Agregado
+- Moda y curtosis de las variables numéricas, en el notebook y en la Tabla 3 del informe.
+- Condición de tamaño del intervalo de la proporción y prueba complementaria de sexo, citadas en el informe.
+- Semilla fija al inicio del notebook.
+
+### Cambiado
+- Lenguaje de asociación en lugar de verbos causales.
+- El informe queda en ocho páginas en total, como el ejemplo del docente.
+
 ## [S1] 2026-12-02 · Un solo notebook para la Sumativa 1
 
 ### Cambiado
