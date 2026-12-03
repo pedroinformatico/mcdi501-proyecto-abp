@@ -7,6 +7,12 @@ Cambios del proyecto por fase, del más reciente al más antiguo, con el commit 
 ### Cambiado
 - Las carpetas por fase pasan a ser `S1/`, `S2/` y `S3/`, como pide el docente para la Sumativa 2. `F2/` es ahora `S1/`; los notebooks y el archivo de resultados llevan el prefijo `S1_`.
 
+## [S1] 2026-12-02 · Un solo notebook para la Sumativa 1
+
+### Cambiado
+- Los tres notebooks de la entrega (`S1_01`, `S1_02` y `S1_03`) se unifican en `S1/Sumativa1_Framingham.ipynb`, con el orden del informe y sin la descriptiva repetida. Las versiones anteriores quedan en el historial.
+- Las figuras se generan en `S1/informe/figuras/`; se retira `S1/figuras/`.
+
 ## [S1] 2026-12-02 · Análisis exploratorio (PR #2)
 
 ### Agregado
