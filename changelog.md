@@ -11,6 +11,9 @@ Cambios del proyecto por fase, del más reciente al más antiguo, con el commit 
 
 ### Agregado
 - Informe final del equipo (PR #1) y su migración a LaTeX sobre la plantilla del docente, en `S1/informe/`.
+
+### Retirado
+- El PDF del informe hecho en Word (`docs/S1_MCDI501_Grupo5_final.pdf`): el informe vigente es el de `S1/informe/`. La versión anterior queda en el historial.
 - Decisiones del 2-dic en `docs/decisiones.md` y declaraciones de uso de IA.
 
 ## [S1] 2026-12-02 · Descriptiva e inferencia

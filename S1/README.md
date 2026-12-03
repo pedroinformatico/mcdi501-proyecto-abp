@@ -15,7 +15,7 @@ Las figuras del informe se generan en `figuras/` y las cifras clave en `resultad
 
 ## Informe
 
-El informe de la Sumativa 1 está en `informe/`, sobre la plantilla LaTeX del docente: `informe.tex`, `logo_unab.png`, las figuras en `fig/` y el PDF compilado. Es la migración a LaTeX del informe final del equipo, que se conserva en `docs/S1_MCDI501_Grupo5_final.pdf`. Se compila en Overleaf con pdfLaTeX o en local:
+El informe de la Sumativa 1 está en `informe/`, sobre la plantilla LaTeX del docente: `informe.tex`, `logo_unab.png`, las figuras en `fig/` y el PDF compilado. Se compila en Overleaf con pdfLaTeX o en local:
 
 ```bash
 cd S1/informe
