@@ -8,7 +8,7 @@ from analysis import config
 
 
 def test_project_root_contains_phase_folders():
-    for phase in ("F1", "F2", "F3", "F4"):
+    for phase in ("S1", "S2", "S3"):
         assert (config.PROJECT_ROOT / phase).is_dir()
 
 

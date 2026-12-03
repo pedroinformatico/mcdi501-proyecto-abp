@@ -37,7 +37,6 @@ jobs:
           name: evidencia-ejecucion
           path: |
             docs/evidencias/*.log
-            F1/*.ipynb
-            F2/*.ipynb
-            F3/*.ipynb
-            F4/*.ipynb
+            S1/*.ipynb
+            S2/*.ipynb
+            S3/*.ipynb
