@@ -2,7 +2,7 @@
 
 Proyecto del ramo MCDI501 del Magíster en Ciencia de Datos e Inteligencia Artificial (UNAB, 2026). Aplica estadística descriptiva, inferencia, simulación y modelamiento a uno de los conjuntos de datos que entrega el curso, para apoyar una decisión bajo incertidumbre.
 
-**Estado:** estructura y entorno listos. Dataset y equipo por definir.
+**Estado:** Grupo 5. Dataset elegido: Framingham Heart Study (riesgo de enfermedad coronaria a diez años). Carga y reporte de calidad listos; análisis exploratorio e inferencia sin empezar.
 
 ## Entregas
 
@@ -67,8 +67,22 @@ La integración continua (`.github/workflows/ejecucion.yml`) repite esta ejecuci
 
 ## Equipo
 
-Por confirmar.
+Grupo 5 del ramo.
 
-## Uso de inteligencia artificial
+| Integrante | GitHub |
+|---|---|
+| Felipe Contreras Saavedra | [felipec1985](https://github.com/felipec1985) |
+| Cristián Cordero Placencia | [Isonauta](https://github.com/Isonauta) |
+| Pedro Hernández Letelier | [pedroinformatico](https://github.com/pedroinformatico) |
 
-Cada integrante declara su uso de herramientas de IA en el informe de cada entrega, según los lineamientos de la universidad.
+Las identidades de Git de cada integrante están unificadas en `.mailmap`: `git shortlog -sn` muestra una línea por persona.
+
+## Uso de IA generativa
+
+La declaración del equipo, con el formato que completa cada integrante, está en [`DECLARACION-USO-IA.md`](DECLARACION-USO-IA.md). El informe de cada entrega incluye un resumen de ella.
+
+## Licencia
+
+El código y la documentación de este repositorio se publican bajo la [licencia MIT](LICENSE): cualquiera puede usarlos, copiarlos y modificarlos citando a los autores.
+
+Los datos de `data/raw/` provienen del Framingham Heart Study, en la copia publicada en [Kaggle](https://www.kaggle.com/datasets/dileep070/heart-disease-prediction-using-logistic-regression), y se rigen por los términos de su fuente, no por esta licencia.

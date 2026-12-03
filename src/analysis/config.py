@@ -20,3 +20,9 @@ RANDOM_SEED = 42
 # Niveles por defecto de la inferencia; cada prueba justifica el suyo en el notebook.
 CONFIDENCE_LEVEL = 0.95
 SIGNIFICANCE_LEVEL = 0.05
+
+# Dataset del proyecto: Framingham Heart Study (base 3 de las diez del curso).
+RAW_DATASET_PATH = RAW_DATA_DIR / "framingham.csv"
+# Huella del archivo original: si cambia, la carga se detiene.
+RAW_DATASET_SHA256 = "40921748dbdf6587045b9822414199a1ae3349358b63b975ab2208aa3cccc45b"
+TARGET_COLUMN = "TenYearCHD"  # enfermedad coronaria a diez años (1 = sí)
