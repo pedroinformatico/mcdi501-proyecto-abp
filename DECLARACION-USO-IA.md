@@ -41,13 +41,15 @@ Reglas:
 ### Felipe Contreras
 
 Felipe Contreras
-- Para qué la usé: Utilicé un asistente de IA generativa para desarrollar y organizar el código y el notebook de análisis exploratorio, generar las tablas y figuras a partir de framingham.csv y redactar y revisar la sección 2 del informe.
-- Qué hice yo: Definí el alcance de mi aporte, facilité el archivo de datos y el borrador grupal, y pedí que el notebook y el informe presentaran las mismas tablas y figuras. También revisé cómo interpretar los gráficos y qué resultados destacar.
-- Cómo lo validé: Como parte de la revisión, se ejecutó el notebook, pasaron las cuatro pruebas automatizadas y se cotejaron los valores de las tablas y las frases de lectura de las cuatro figuras con el Word grupal.
+**Para qué la usé**: 
+Utilicé un asistente de IA generativa para desarrollar y organizar el código y el notebook de análisis exploratorio, generar las tablas y figuras a partir de framingham.csv y redactar y revisar la sección 2 del informe.
+**Qué hice yo**:
+Definí el alcance de mi aporte, facilité el archivo de datos y el borrador grupal, y pedí que el notebook y el informe presentaran las mismas tablas y figuras. También revisé cómo interpretar los gráficos y qué resultados destacar.
+**Cómo lo validé**: 
+Como parte de la revisión, se ejecutó el notebook, pasaron las cuatro pruebas automatizadas y se cotejaron los valores de las tablas y las frases de lectura de las cuatro figuras con el Word grupal.
 Para el Word grupal, puedes usar esta versión breve:
 Uso de inteligencia artificial. Felipe Contreras utilizó un asistente de IA generativa para desarrollar y revisar el código, el notebook y la redacción de la sección de análisis exploratorio. Las tablas y figuras se generaron a partir de framingham.csv. Su concordancia con el informe se comprobó mediante la ejecución del notebook, cuatro pruebas automatizadas y el cotejo de los resultados.
-**Qué hice yo**: Delimité mi aporte a la sección de análisis exploratorio y proporcioné el conjunto de datos, la rúbrica, el ejemplo docente y el borrador grupal. Revisé cómo interpretar las tablas y los gráficos, en especial los boxplots, la matriz de correlaciones y las comparaciones por edad y tabaquismo. También indiqué qué contenido debía integrarse en mi sección y pedí verificar que las cifras y figuras del notebook coincidieran con las del informe.
-**Cómo lo validé**: Solicité que se ejecutara el notebook completo con framingham.csv y que se compararan sus resultados con la sección 2 del informe grupal. La comprobación confirmó que las cuatro pruebas automatizadas pasaron, que los valores de las tablas 3 y 4 coincidían y que las cuatro figuras tenían las mismas frases de lectura en el notebook y en el Word.
+
 
 ### Pedro Hernández
 
