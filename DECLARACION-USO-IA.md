@@ -28,7 +28,15 @@ Reglas:
 
 ### Cristián Cordero
 
-> Pendiente: completar con el formato.
+> Borrador al 2-dic-2026: revisar y ajustar antes de la entrega de la Sumativa 1.
+
+- **Para qué la usé:**
+  - Estudiar los conceptos del ramo (tipos de variables, intervalos de confianza y pruebas de hipótesis) a partir del material del docente.
+  - Revisar el enunciado, la rúbrica y el informe de ejemplo del docente para proponer la pregunta, las variables y las hipótesis del proyecto.
+  - Escribir el borrador de las funciones de estimación y pruebas, sus pruebas automatizadas y el notebook `F2_03`.
+  - Redactar el borrador del informe sobre la plantilla del docente.
+- **Qué hice yo:** propuse al equipo el reparto de tareas, la pregunta del proyecto, las variables para los intervalos y las dos hipótesis; decidí mantener la prueba del tabaco aunque no resultara significativa e interpretarla con la edad como variable de confusión; revisé y ajusté la redacción del informe.
+- **Cómo lo validé:** revisé que las cifras del informe coincidieran con las salidas de los notebooks y leí cada sección antes de enviarla al grupo.
 
 ### Felipe Contreras
 
