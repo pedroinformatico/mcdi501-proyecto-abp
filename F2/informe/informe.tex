@@ -1,0 +1,360 @@
+% Informe de la Sumativa 1 de MCDI501 (Grupo 5), sobre la plantilla LaTeX del docente.
+% Texto base: informe final del equipo (docs/S1_MCDI501_Grupo5_final.pdf), migrado desde Word.
+% Cifras verificadas contra data/raw/framingham.csv y F2/resultados_f2.json del repositorio.
+% Compilar: tectonic informe.tex   (o pdflatex informe.tex, dos pasadas)
+\documentclass[11pt,a4paper]{article}
+
+% ===================== Codificación y fuentes =====================
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+\else
+  \usepackage{fontspec}
+\fi
+
+% ===================== Página y utilidades ========================
+\usepackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage[font=small,labelfont=bf,labelsep=colon,skip=4pt]{caption}
+
+% ===================== Etiquetas en español (sin babel) ===========
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\refname}{Bibliografía}
+
+% ===================== Escala de grises (sin color) ================
+\definecolor{negro}{RGB}{0,0,0}
+\definecolor{gris}{RGB}{90,90,90}
+\definecolor{grisclaro}{RGB}{150,150,150}
+\definecolor{fillgray}{RGB}{175,175,175}
+
+% ===================== Hipervínculos (negro) =======================
+\hypersetup{colorlinks=true, linkcolor=negro, urlcolor=negro, citecolor=negro}
+
+% ===================== Estilo de títulos ===========================
+\titleformat{\section}{\large\bfseries\color{negro}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{negro}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.0em}{0.3em}
+\titlespacing*{\subsection}{0pt}{0.7em}{0.2em}
+
+% ===================== Pie de página ===============================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\footnotesize\color{gris}Magíster en Ciencia de Datos e Inteligencia Artificial}
+\fancyfoot[R]{\footnotesize\color{gris}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ===================== Comandos del docente ========================
+\newcommand{\guia}[1]{{\small\itshape\color{gris}#1}\par\vspace{0.15em}}
+
+% Caja de información de la evaluación (escala de grises):
+\newtcolorbox{infobox}[1][Información de la evaluación]{colback=black!3,colframe=negro,
+  fonttitle=\bfseries,coltitle=white,title={#1},boxrule=0.6pt,arc=1pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,breakable}
+
+% ===================== Datos del grupo =============================
+\newcommand{\proyTitulo}{\parbox[t]{10.5cm}{\raggedright Riesgo de enfermedad coronaria a diez años en el estudio Framingham}}
+\newcommand{\proyIntegrantes}{\parbox[t]{10.5cm}{\raggedright Pedro Hernández Letelier, Felipe Contreras Saavedra y Cristián Cordero Placencia (Grupo 5)}}
+\newcommand{\proyDataset}{Framingham Heart Study (Kaggle)}
+\newcommand{\proyDocente}{Jean Paul Maidana González}
+\newcommand{\proyFecha}{02/12/2026}
+\newcommand{\proyRepo}{\url{https://github.com/pedroinformatico/mcdi501-proyecto-abp}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3em}
+\setlength{\textfloatsep}{6pt}
+\setlength{\intextsep}{6pt}
+\newcommand{\var}[1]{\texttt{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\sloppy
+
+\begin{document}
+\pagenumbering{gobble}
+
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1.0cm}
+\includegraphics[height=4.4cm]{logo_unab.png}\\[1.3cm]
+
+{\footnotesize\color{gris}\MakeUppercase{Magíster en Ciencia de Datos e Inteligencia Artificial}}\\[0.15cm]
+{\footnotesize\color{grisclaro}MCDI501: Estadística Computacional para la Toma de Decisiones}\\[2.0cm]
+
+{\Large\bfseries\color{negro} Evaluación Sumativa 1}\\[0.45cm]
+{\large\color{negro} Análisis Exploratorio e Inferencial}\\[1.0cm]
+
+{\small\itshape\color{gris} Informe técnico grupal \textperiodcentered\ 20\,\%}
+\end{center}
+
+\vspace{1.6cm}
+
+\begin{flushleft}
+\setlength{\extrarowheight}{5pt}
+\begin{tabular}{@{}>{\bfseries\color{negro}}l l@{}}
+Título del proyecto: & \proyTitulo \\
+Integrantes:         & \proyIntegrantes \\
+Dataset:             & \proyDataset \\
+Docente:             & \proyDocente \\
+Fecha:               & \proyFecha \\
+Repositorio GitHub:  & \proyRepo \\
+\end{tabular}
+\end{flushleft}
+
+\clearpage
+\pagenumbering{arabic}
+\begin{infobox}
+\textbf{Fase del proyecto:} Fase 2: Búsqueda y recopilación de información\\
+\textbf{Modalidad:} Grupal (3--4 integrantes)\qquad\textbf{Ponderación:} 20\,\% de la nota final\\
+\textbf{Entregables:} Informe PDF (máx.\ 8 págs., sin anexos) \ \textperiodcentered\ Notebook \texttt{.ipynb}\ \textperiodcentered\ Repositorio GitHub\\
+\textbf{Resultado de aprendizaje (RA1):} aplicar probabilidad e inferencia estadística en problemas de decisión bajo incertidumbre.\\
+\textbf{Indicadores:} ID1.2, ID1.3, ID1.4.\\
+\textbf{Recuerden:} los resultados de esta sumativa serán la entrada de S2 y S3.
+\end{infobox}
+
+\vspace{0.3em}
+\tableofcontents
+
+% ==================================================================
+\section{Preparación y carga de datos}
+\guia{(15 pts) Carga del dataset seleccionado en Python; verificación de estructura y tipos de variables; identificación y documentación de faltantes, duplicados e inconsistencias; limpieza básica y reporte inicial de calidad de los datos.}
+
+El proyecto utiliza el conjunto \textit{Framingham Heart Study} en la versión publicada en Kaggle (Dileep, s.\,f.), una de las diez bases que entrega el curso. Los datos provienen del estudio cardiovascular de cohorte iniciado en 1948 en Framingham, Massachusetts (Dawber et al., 1951), cuyos resultados sirvieron de base para estimar el riesgo coronario a partir de factores de riesgo (Wilson et al., 1998). El archivo se carga con \var{pandas} y antes de usarlo se comprueba su huella SHA-256, de modo que todo el análisis parte del mismo original. Tiene 4.238 registros y 16 variables. La variable objetivo, \var{TenYearCHD}, indica si la persona desarrolló enfermedad coronaria en los diez años siguientes al examen.
+
+\textbf{Tipos de variables.} Ocho de las 16 columnas vienen codificadas con números, pero son categóricas: siete binarias (0 o 1) y una ordinal. Antes del análisis se convierten a tipo categoría, porque su promedio no representa una cantidad sino una proporción. Las ocho restantes son cuantitativas (Tabla~\ref{tab:tipos}).
+
+\begin{table}[H]
+\centering\small
+\caption{Tipos de variables y tratamiento estadístico.}\label{tab:tipos}
+\begin{tabularx}{\textwidth}{@{}l Y Y@{}}
+\toprule
+\textbf{Tipo} & \textbf{Variables} & \textbf{Tratamiento} \\
+\midrule
+Categórica binaria & \var{male}, \var{currentSmoker}, \var{BPMeds}, \var{prevalentStroke}, \var{prevalentHyp}, \var{diabetes}, \var{TenYearCHD} & Frecuencias y proporciones \\
+Categórica ordinal & \var{education} (1 a 4) & Frecuencias y mediana \\
+Cuantitativa discreta & \var{age}, \var{cigsPerDay}, \var{heartRate} & Tendencia central y dispersión; por su rango amplio se tratan como continuas \\
+Cuantitativa continua & \var{totChol}, \var{sysBP}, \var{diaBP}, \var{BMI}, \var{glucose} & Tendencia central, dispersión y forma \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Calidad de los datos.} La revisión muestra faltantes en siete variables y ninguno en la variable objetivo: glucosa (388 registros; 9,2\,\%), nivel educativo (105; 2,5\,\%), uso de antihipertensivos (53; 1,3\,\%), colesterol total (50; 1,2\,\%), cigarrillos por día (29; 0,7\,\%), IMC (19; 0,4\,\%) y frecuencia cardíaca (1). No se encontraron filas duplicadas ni valores fuera de los códigos esperados. Los valores extremos, como una presión sistólica de 295 mmHg o un colesterol de 696 mg/dL, son altos pero clínicamente posibles, por lo que no se tratan como errores. Si se exigiera el dato completo en todas las variables quedarían 3.656 registros (86\,\%); por eso cada análisis usa los casos completos de las variables que involucra. La proporción con enfermedad coronaria es prácticamente igual en las filas completas (15,2\,\%) y en las incompletas (14,9\,\%; $\chi^2$, $p = 0{,}86$), de modo que la ausencia de datos no parece asociada al desenlace. La Tabla~\ref{tab:limpieza} resume las decisiones de limpieza.
+
+\begin{table}[H]
+\centering\small
+\caption{Decisiones de limpieza y tratamiento de datos.}\label{tab:limpieza}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.6cm} Y@{}}
+\toprule
+\textbf{Situación} & \textbf{Decisión} \\
+\midrule
+Faltantes en siete variables & Casos completos en cada análisis. La imputación se aborda en la Sumativa 3, como exige el curso. \\
+Glucosa: 9,2\,\% de faltantes y fuerte asimetría & Se describe, pero no se usa para los intervalos de esta fase. \\
+Valores extremos en colesterol, presión, IMC y glucosa & Se conservan por ser plausibles; se reporta la mediana junto a la media. \\
+Binarias y ordinal codificadas como números & Se convierten a tipo categoría. \\
+Filas duplicadas & No hay ninguna entre los 4.238 registros; no se elimina nada. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==================================================================
+\section{Análisis exploratorio de datos}
+\guia{(15 pts) Estadística descriptiva de variables numéricas y categóricas con visualizaciones adecuadas; análisis bivariado (correlaciones y relaciones relevantes) con interpretación de cada hallazgo en el contexto del problema.}
+
+\subsection{Estadística descriptiva}
+
+Las ocho variables numéricas se resumen en la Tabla~\ref{tab:descriptiva}. La edad tiene media y mediana cercanas (49,58 y 49 años). La mediana de cigarrillos al día es cero y la media es 9,00. Colesterol, presión sistólica y diastólica, IMC y frecuencia cardíaca tienen asimetría positiva. La glucosa presenta la cola derecha más marcada (asimetría 6,21). Cada estadístico utiliza las mediciones disponibles.
+
+\begin{table}[H]
+\centering\small
+\caption{Descriptiva de las variables numéricas.}\label{tab:descriptiva}
+\begin{tabular}{@{}l r r r r r r r@{}}
+\toprule
+\textbf{Variable} & \textbf{n} & \textbf{Media} & \textbf{Mediana} & \textbf{DE} & \textbf{Mín.} & \textbf{Máx.} & \textbf{Asimetría} \\
+\midrule
+\var{age}        & 4.238 & 49,58  & 49,00  & 8,57  & 32,00  & 70,00  & 0,23 \\
+\var{cigsPerDay} & 4.209 & 9,00   & 0,00   & 11,92 & 0,00   & 70,00  & 1,25 \\
+\var{totChol}    & 4.188 & 236,72 & 234,00 & 44,59 & 107,00 & 696,00 & 0,87 \\
+\var{sysBP}      & 4.238 & 132,35 & 128,00 & 22,04 & 83,50  & 295,00 & 1,15 \\
+\var{diaBP}      & 4.238 & 82,89  & 82,00  & 11,91 & 48,00  & 142,50 & 0,71 \\
+\var{BMI}        & 4.219 & 25,80  & 25,40  & 4,08  & 15,54  & 56,80  & 0,98 \\
+\var{heartRate}  & 4.237 & 75,88  & 75,00  & 12,03 & 44,00  & 143,00 & 0,64 \\
+\var{glucose}    & 3.850 & 81,97  & 78,00  & 23,96 & 40,00  & 394,00 & 6,21 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Entre los 4.238 registros del CSV analizado, 644 presentaron un evento coronario en diez años (15,2\,\%) y 3.594 no lo presentaron (84,8\,\%). La Figura~\ref{fig:desenlace} muestra el desbalance del desenlace, importante para evaluar modelos posteriores.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{fig/01_desenlace_y_faltantes.png}
+\caption{La clase con evento representa el 15,2\,\% de la muestra y la glucosa concentra la mayor proporción de faltantes (9,16\,\%).}\label{fig:desenlace}
+\end{figure}
+
+La Tabla~\ref{tab:categoricas} muestra el conteo y porcentaje de cada categoría, incluidos los faltantes, sobre los 4.238 registros. En los histogramas de colesterol, presión sistólica e IMC (Figura~\ref{fig:distribuciones}), las barras cuentan personas por intervalo y la línea punteada señala la mediana. Las tres distribuciones muestran una cola hacia valores altos.
+
+\begin{table}[H]
+\centering\small
+\caption{Frecuencias absolutas y relativas de las variables categóricas.}\label{tab:categoricas}
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+\textbf{Variable} & \textbf{Categoría = n (\% del total)} \\
+\midrule
+\var{male}            & 0 = 2.419 (57,1\,\%) \textperiodcentered\ 1 = 1.819 (42,9\,\%) \\
+\var{education}       & 1 = 1.720 (40,6\,\%) \textperiodcentered\ 2 = 1.253 (29,6\,\%) \textperiodcentered\ 3 = 687 (16,2\,\%) \textperiodcentered\ 4 = 473 (11,2\,\%) \textperiodcentered\ Faltante = 105 (2,5\,\%) \\
+\var{currentSmoker}   & 0 = 2.144 (50,6\,\%) \textperiodcentered\ 1 = 2.094 (49,4\,\%) \\
+\var{BPMeds}          & 0 = 4.061 (95,8\,\%) \textperiodcentered\ 1 = 124 (2,9\,\%) \textperiodcentered\ Faltante = 53 (1,3\,\%) \\
+\var{prevalentStroke} & 0 = 4.213 (99,4\,\%) \textperiodcentered\ 1 = 25 (0,6\,\%) \\
+\var{prevalentHyp}    & 0 = 2.922 (68,9\,\%) \textperiodcentered\ 1 = 1.316 (31,1\,\%) \\
+\var{diabetes}        & 0 = 4.129 (97,4\,\%) \textperiodcentered\ 1 = 109 (2,6\,\%) \\
+\var{TenYearCHD}      & 0 = 3.594 (84,8\,\%) \textperiodcentered\ 1 = 644 (15,2\,\%) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{fig/02_distribuciones.png}
+\caption{Colesterol total, presión sistólica e IMC presentan asimetría positiva y sus medias superan las medianas.}\label{fig:distribuciones}
+\end{figure}
+
+\subsection{Análisis bivariado}
+
+La Figura~\ref{fig:correlaciones} muestra correlaciones de Pearson calculadas por pares disponibles. La presión sistólica y la diastólica presentan una correlación positiva alta ($r = 0{,}78$), lo que sugiere revisar la colinealidad si ambas entran al modelo. En la última fila, la edad tiene la mayor correlación en valor absoluto con \var{TenYearCHD} ($r = 0{,}23$) entre las variables numéricas. En esa fila, Pearson equivale a la correlación punto-biserial porque \var{TenYearCHD} se codifica como 0 (sin evento) y 1 (con evento).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\textwidth]{fig/03_correlaciones.png}
+\caption{Las dos presiones se correlacionan entre sí y la edad muestra la mayor correlación con el desenlace entre las variables numéricas.}\label{fig:correlaciones}
+\end{figure}
+
+La Figura~\ref{fig:edad} muestra la proporción de eventos dentro de cada tramo de edad y categoría de tabaquismo. La proporción pasa de 4,1\,\% en menores de 40 a 27,7\,\% a partir de los 60 años. En fumadores actuales fue 15,9\,\% y en no fumadores 14,5\,\%. Son comparaciones descriptivas sin ajuste por edad u otros factores. Cada porcentaje se obtiene dividiendo los eventos por el número de personas con desenlace observado en ese grupo ($n$ en la figura).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{fig/04_eventos_por_edad_y_tabaquismo.png}
+\caption{La proporción de eventos aumenta por tramo de edad y es similar entre las categorías de tabaquismo actual.}\label{fig:edad}
+\end{figure}
+
+% ==================================================================
+\section{Estimación de parámetros}
+\guia{(15 pts) Para al menos 3 variables numéricas relevantes: estimación puntual e intervalos de confianza al 95\,\%; interpretación de los intervalos, justificación de los métodos utilizados y discusión de limitaciones.}
+
+Se estimaron cuatro parámetros poblacionales con un nivel de confianza del 95\,\% (Tabla~\ref{tab:intervalos}): la media de tres variables numéricas asociadas al riesgo cardiovascular y la proporción de personas que desarrolla enfermedad coronaria. Para las medias se usó el intervalo basado en la distribución $t$ de Student, $\bar{x} \pm t_{0{,}975;\,n-1}\cdot s/\sqrt{n}$, que no requiere conocer la desviación estándar poblacional; con más de 4.000 casos, el Teorema del Límite Central respalda su uso aunque las variables tengan asimetría moderada (Çetinkaya-Rundel y Hardin, 2024). Para la proporción se usó el intervalo de Wilson, que mantiene su cobertura con proporciones bajas mejor que la aproximación normal de Wald; con esta muestra ambos coinciden hasta el tercer decimal.
+
+\begin{table}[H]
+\centering\small
+\caption{Estimación puntual e intervalos de confianza al 95\,\%.}\label{tab:intervalos}
+\begin{tabular}{@{}l r r c l@{}}
+\toprule
+\textbf{Parámetro} & \textbf{n} & \textbf{Estimación} & \textbf{IC 95\,\%} & \textbf{Método} \\
+\midrule
+Colesterol total medio (mg/dL)       & 4.188 & 236,72 & [235,37; 238,07] & $t$ de Student \\
+Presión sistólica media (mmHg)       & 4.238 & 132,35 & [131,69; 133,02] & $t$ de Student \\
+IMC medio (kg/m\textsuperscript{2})  & 4.219 & 25,80  & [25,68; 25,93]   & $t$ de Student \\
+Proporción con enfermedad coronaria  & 4.238 & 0,152  & [0,141; 0,163]   & Wilson \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Con un 95\,\% de confianza, el colesterol total medio de la población representada se ubica entre 235,4 y 238,1 mg/dL; la presión sistólica media, entre 131,7 y 133,0 mmHg; el IMC medio, entre 25,7 y 25,9 kg/m\textsuperscript{2}; y la proporción de personas que desarrolla enfermedad coronaria en diez años, entre 14,1\,\% y 16,3\,\%. La confianza se refiere al método: si se repitiera el muestreo muchas veces, el 95\,\% de los intervalos construidos así contendría el valor poblacional. Los intervalos son estrechos porque la muestra es grande, lo que da precisión, pero no asegura que la estimación sea válida para otra población.
+
+\textbf{Limitaciones.} Primero, cada estimación usa solo los casos con dato; si los faltantes no fueran aleatorios, la media podría quedar sesgada. Segundo, colesterol, presión e IMC tienen asimetría positiva (0,87, 1,15 y 0,98), por lo que la media queda algo por encima de la mediana y conviene reportar ambas. Tercero, y más importante para la decisión, la muestra proviene de una comunidad de Estados Unidos con características propias; extrapolar estos valores a otra población, como la chilena, exige cautela.
+
+% ==================================================================
+\section{Pruebas de hipótesis}
+\guia{(15 pts) Al menos 2 pruebas pertinentes al problema: formulación de $H_0$ y $H_1$, nivel de significancia justificado, verificación de supuestos, ejecución, interpretación de resultados e implicancias prácticas.}
+
+Se aplicaron dos pruebas con un nivel de significancia $\alpha = 0{,}05$, valor habitual en estudios aplicados de salud, que limita a 5\,\% el riesgo de declarar una diferencia inexistente (error tipo I). Con muestras de este tamaño casi cualquier diferencia resulta significativa; por eso cada prueba se acompaña de su tamaño del efecto (Cohen, 1988).
+
+\subsection{Prueba 1: presión sistólica según enfermedad coronaria}
+
+Se contrasta si la presión sistólica media difiere entre quienes desarrollaron enfermedad coronaria (grupo 1) y quienes no (grupo 0):
+\[ H_0\colon \mu_1 = \mu_0 \qquad \text{frente a} \qquad H_1\colon \mu_1 \neq \mu_0 \]
+
+\textbf{Supuestos.} Los grupos son independientes. La presión tiene asimetría moderada en ambos grupos (1,00 y 1,06), pero con 644 y 3.594 casos el Teorema del Límite Central respalda el uso de la prueba $t$. Como los tamaños son muy dispares y las desviaciones estándar distintas (26,7 y 20,5 mmHg; prueba de Levene, $p < 0{,}001$), no se asume igualdad de varianzas y se usa la prueba $t$ de Welch (Welch, 1947).
+
+\textbf{Resultado.} La presión sistólica media es 143,6 mmHg en quienes desarrollaron enfermedad coronaria y 130,3 mmHg en quienes no: una diferencia de 13,3 mmHg (IC 95\,\%: 11,1 a 15,5). El estadístico es $t = 12{,}02$ con $p < 0{,}001$, por lo que se rechaza $H_0$. El tamaño del efecto es moderado ($d$ de Cohen $= 0{,}62$) (Figura~\ref{fig:presion}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{fig/05_presion_por_grupo.png}
+\caption{Presión sistólica según enfermedad coronaria a diez años. El rombo marca la media.}\label{fig:presion}
+\end{figure}
+
+\textbf{Implicancia.} La presión sistólica distingue de forma consistente a quienes enferman. Para priorizar la prevención es un criterio simple, barato de medir en cualquier control de salud y con un efecto de magnitud relevante, aunque las distribuciones de ambos grupos se traslapan y no basta por sí sola para clasificar.
+
+\subsection{Prueba 2: tabaquismo y enfermedad coronaria}
+
+Se contrasta la independencia entre ser fumador actual y desarrollar enfermedad coronaria:
+\[ H_0\colon \text{son independientes} \qquad \text{frente a} \qquad H_1\colon \text{están asociados} \]
+
+\textbf{Supuestos.} Se usa la prueba $\chi^2$ de independencia de Pearson sobre una tabla de $2 \times 2$, con observaciones independientes y sin corrección de continuidad, para que sea coherente con la $V$ de Cramér. La frecuencia esperada mínima es 318,2, muy por sobre el umbral de 5, por lo que el supuesto se cumple.
+
+\textbf{Resultado.} La tasa de enfermedad coronaria es 15,9\,\% en fumadores y 14,5\,\% en no fumadores. La diferencia no es significativa ($\chi^2 = 1{,}60$; gl $= 1$; $p = 0{,}205$) y la asociación es prácticamente nula ($V$ de Cramér $= 0{,}02$; Cramér, 1946), por lo que no se rechaza $H_0$ (panel derecho de la Figura~\ref{fig:edad}).
+
+\textbf{Interpretación.} Este resultado no significa que fumar sea inocuo: el tabaquismo es uno de los factores de riesgo coronario establecidos a partir del propio estudio Framingham (Wilson et al., 1998). La explicación es la confusión por edad: en esta muestra los fumadores son en promedio más jóvenes (47,7 frente a 51,4 años) y la edad es uno de los factores que más eleva el riesgo (Figura~\ref{fig:edad}). Al separar por tramos de edad, el efecto del tabaco aparece: dentro de cada tramo los fumadores tienen una tasa mayor (8,1\,\% frente a 3,9\,\% entre 32 y 44 años; 17,5\,\% frente a 12,2\,\% entre 45 y 54; 27,7\,\% frente a 23,5\,\% entre 55 y 70). Al juntar todas las edades, como los fumadores se concentran en los tramos de menor riesgo, la diferencia global casi desaparece.
+
+\textbf{Implicancia.} La lección para la decisión es metodológica: una comparación entre dos variables puede ocultar un factor de riesgo real. Esto justifica el modelo multivariado de la Sumativa 3, que estimará el efecto del tabaco controlando por la edad y los demás factores.
+
+% ==================================================================
+\section{Informe de avance del proyecto}
+\guia{Introducción al problema, descripción de métodos aplicados, resumen de resultados, interpretaciones preliminares y próximos pasos del proyecto.}
+
+\textbf{Introducción al problema.} La enfermedad coronaria se asocia a factores de riesgo que pueden medirse en un control de salud, como la presión arterial, el colesterol o el tabaquismo (Wilson et al., 1998). Sin embargo, los recursos de prevención son limitados y no es posible hacer un seguimiento intensivo a todas las personas. El problema es, entonces, una decisión bajo incertidumbre: a quién priorizar para la prevención sin saber de antemano quién va a enfermar. La pregunta que orienta el proyecto es: ¿qué factores medidos en un control de salud de rutina permiten identificar a las personas con mayor riesgo de desarrollar enfermedad coronaria en los próximos diez años?
+
+\textbf{Métodos aplicados.} En esta fase se caracterizó el conjunto con estadística descriptiva y gráficos según el tipo de variable, se estimaron cuatro parámetros poblacionales con intervalos de confianza al 95\,\% y se contrastaron dos hipótesis con la prueba $t$ de Welch y la prueba $\chi^2$ de independencia, ambas con su tamaño del efecto.
+
+\textbf{Resultados e interpretaciones preliminares.} Los resultados ofrecen tres lecturas. La primera es que la presión sistólica marca una diferencia clara y de magnitud moderada entre quienes enferman y quienes no, lo que la vuelve un buen criterio de priorización. La segunda es que el tabaquismo, por sí solo, no se asocia con la enfermedad en esta muestra, pero sí dentro de cada tramo de edad: la edad confunde la relación. La tercera es que el desbalance del objetivo (15,2\,\% de casos) obliga a evaluar los modelos con métricas sensibles a la clase minoritaria: un modelo que pronosticara «no enferma» para todos acertaría en cerca del 85\,\% de los casos sin servir para decidir.
+
+\textbf{Próximos pasos.} En la Sumativa 2 se validarán estos intervalos y pruebas con \textit{bootstrap} y pruebas de permutación, que no dependen de supuestos de normalidad. En la Sumativa 3 se imputarán los faltantes, en especial la glucosa, y se ajustará una regresión logística que estime el efecto de cada factor controlando por los demás, en particular el del tabaco ajustado por edad, evaluada con métricas adecuadas al desbalance de clases.
+
+% ==================================================================
+\section{Notebook y repositorio GitHub}
+\guia{(6 pts, junto al informe) Notebook reproducible, documentado y coherente con el informe; repositorio GitHub enlazado en el informe.}
+
+Todo el análisis se realizó en Python con \var{pandas} (McKinney, 2010), NumPy, SciPy (Virtanen et al., 2020) y \var{matplotlib}. El repositorio separa la lógica del análisis, que vive en el paquete \var{src/analysis} con pruebas automatizadas, de los notebooks, que solo llaman a esas funciones. El notebook de esta entrega, \var{F2/F2\_02\_descriptiva\_e\_inferencia.ipynb}, sigue el mismo orden del informe y genera sus tablas y figuras. Para la reproducibilidad, las versiones de las librerías están fijadas en \var{requirements.txt}, la semilla es 42 y el script \var{scripts/run\_all.py} ejecuta las pruebas y los notebooks de principio a fin; la integración continua de GitHub repite esa ejecución en cada cambio. El repositorio está enlazado en la portada.
+
+\textbf{Uso de inteligencia artificial.} Detallado por integrante en \var{DECLARACION-USO-IA.md}. Los tres usaron asistentes de IA generativa: Pedro, para la estructura del repositorio, el código de carga y calidad, y la composición del informe en LaTeX; Felipe, para el código y el notebook exploratorio; Cristián, para estudiar los conceptos, el borrador de estimación y pruebas, y el del informe. El equipo revisó los procedimientos y las cifras.
+
+% ==================================================================
+\section{Bibliografía (APA 7)}
+\guia{Referencias en formato APA 7.\textsuperscript{a} edición, citadas explícitamente en el texto.}
+
+{\small\raggedright
+\setlength{\parskip}{0.35em}
+\everypar{\hangindent=1.2em\hangafter=1}
+
+Çetinkaya-Rundel, M., y Hardin, J. (2024). \textit{Introduction to modern statistics} (2.ª ed.). OpenIntro. \url{https://www.openintro.org/book/ims/}
+
+Cohen, J. (1988). \textit{Statistical power analysis for the behavioral sciences} (2.ª ed.). Lawrence Erlbaum Associates.
+
+Cramér, H. (1946). \textit{Mathematical methods of statistics}. Princeton University Press.
+
+Dawber, T. R., Meadors, G. F., y Moore, F. E., Jr. (1951). Epidemiological approaches to heart disease: The Framingham Study. \textit{American Journal of Public Health and the Nation's Health, 41}(3), 279-286. \url{https://doi.org/10.2105/AJPH.41.3.279}
+
+Dileep. (s.\,f.). \textit{Heart disease prediction using logistic regression} [Conjunto de datos]. Kaggle. \url{https://www.kaggle.com/datasets/dileep070/heart-disease-prediction-using-logistic-regression}
+
+McKinney, W. (2010). Data structures for statistical computing in Python. En \textit{Proceedings of the 9th Python in Science Conference} (pp. 56-61). \url{https://doi.org/10.25080/Majora-92bf1922-00a}
+
+Virtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D., \ldots\ SciPy 1.0 Contributors. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. \textit{Nature Methods, 17}(3), 261-272. \url{https://doi.org/10.1038/s41592-019-0686-2}
+
+Welch, B. L. (1947). The generalization of «Student's» problem when several different population variances are involved. \textit{Biometrika, 34}(1-2), 28-35. \url{https://doi.org/10.1093/biomet/34.1-2.28}
+
+Wilson, P. W. F., D'Agostino, R. B., Levy, D., Belanger, A. M., Silbershatz, H., y Kannel, W. B. (1998). Prediction of coronary heart disease using risk factor categories. \textit{Circulation, 97}(18), 1837-1847. \url{https://doi.org/10.1161/01.CIR.97.18.1837}
+
+}
+
+\end{document}
