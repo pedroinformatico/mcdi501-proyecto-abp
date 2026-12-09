@@ -122,11 +122,63 @@ Este informe trabaja con el conjunto \textit{Framingham Heart Study} (Dileep, s.
 
 % ==================================================================
 \section{Validación de pruebas de hipótesis mediante permutación}
-\pendiente{Felipe Contreras}
+Se validaron las dos comparaciones de S1 mediante 10.000 permutaciones y semilla 42. Se calculó $p=(b+1)/(10.001)$, donde $b$ es el número de estadísticos permutados al menos tan extremos como el observado. Para la presión sistólica se permutaron las etiquetas de enfermedad y se usó la diferencia de medias (con EC menos sin EC). La diferencia observada fue $13{,}285$ mmHg y $p$ bilateral fue $0{,}00010$ (límite de resolución con 10.000 permutaciones); concuerda en la decisión con Welch ($p=1{,}21\times10^{-30}$): ambos rechazan $H_0$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{figuras/06_permutacion_presion.png}
+\caption{Distribución nula de la diferencia de medias de presión sistólica; la línea vertical marca el estadístico observado.}
+\label{fig:permutacion-presion}
+\end{figure}
+
+Para tabaquismo se permutó el desenlace preservando los márgenes de la tabla $2\times2$ y se usó $\chi^2$ sin corrección de Yates, igual que en S1. Globalmente, S1 obtuvo $\chi^2=1{,}604$, $p=0{,}205$ y $V$ de Cramér $=0{,}019$, una asociación observada de magnitud muy pequeña; la permutación dio $p=0{,}215$. Ambos métodos no rechazan independencia al 5\%. El contraste por edad revela un patrón distinto (Tabla~\ref{tab:tabaco-edad}).
+
+\begin{table}[H]
+\centering\small
+\caption{Tabaquismo y EC por edad: tasas observadas y $p$ de permutación (10.000 repeticiones por tramo).}\label{tab:tabaco-edad}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Edad & $n$ & EC no fumadores & EC fumadores & $p$ perm. \\
+\midrule
+32--44 & 1.425 & 3,9\% & 8,1\% & 0,0021 \\
+45--54 & 1.496 & 12,2\% & 17,5\% & 0,0048 \\
+55--70 & 1.317 & 23,5\% & 27,7\% & 0,0939 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Los dos primeros tramos muestran evidencia de asociación en la prueba exploratoria; el tercero no alcanza el umbral de 5\%. El análisis global mezcla edades con distintas tasas basales de EC y distinta frecuencia de tabaquismo: no debe sustituir un modelo ajustado por edad. Tres comparaciones y la menor muestra dentro de cada tramo exigen cautela.
+
+La permutación evita asumir normalidad, pero la permutación simple de etiquetas exige intercambiabilidad bajo la hipótesis nula; con varianzas desiguales no es una prueba exacta de igualdad de medias. S1 encontró una razón de varianzas de 1,70, por lo que Welch sigue siendo la referencia principal para esa comparación. Los dos procedimientos entregan evidencia muy fuerte para la presión. Para tabaquismo, no rechazar la independencia global no prueba ausencia de asociación; la estratificación es exploratoria y sugiere ajustar por edad en S3.
 
 % ==================================================================
 \section{Evaluación de estabilidad de correlaciones}
-\pendiente{Felipe Contreras}
+Se calcularon intervalos bootstrap percentiles al 95\% con 10.000 remuestras de pares completos (Tabla~\ref{tab:correlaciones-bootstrap}). La relación entre las dos presiones es la más estable ($r=0{,}784$; IC $[0{,}769;0{,}799]$). Las asociaciones de edad y presión sistólica con el desenlace también son estables en signo, aunque débiles. Como contraste se incorporó la frecuencia cardíaca, cuyo intervalo incluye cero ($r=0{,}023$; IC $[-0{,}008;0{,}053]$), por lo que se clasifica como inestable.
+
+\begin{table}[H]
+\centering\small
+\caption{Estabilidad bootstrap de correlaciones de S1.}\label{tab:correlaciones-bootstrap}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Correlación & $n$ & $r$ & IC 95\% inf. & IC 95\% sup. \\
+\midrule
+\var{sysBP} $\sim$ \var{diaBP} & 4.238 & 0,784 & 0,769 & 0,799 \\
+\var{age} $\sim$ \var{TenYearCHD} & 4.238 & 0,225 & 0,196 & 0,253 \\
+\var{sysBP} $\sim$ \var{TenYearCHD} & 4.238 & 0,216 & 0,183 & 0,249 \\
+\var{diaBP} $\sim$ \var{TenYearCHD} & 4.238 & 0,145 & 0,110 & 0,178 \\
+\var{heartRate} $\sim$ \var{TenYearCHD} & 4.237 & 0,023 & $-$0,008 & 0,053 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Cuatro intervalos no incluyen cero y conservan su signo; la correlación de frecuencia cardíaca es inestable porque su intervalo cruza cero. Las asociaciones con el desenlace son débiles y tienen mayor incertidumbre relativa que la relación entre presiones. La estabilidad estadística no implica utilidad predictiva suficiente; esto debe evaluarse en el modelo multivariado de S3.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{figuras/07_bootstrap_correlaciones.png}
+\caption{Correlaciones de S1: estimaciones e IC bootstrap percentiles al 95\% en escala común (izquierda) y distribuciones de las 10.000 remuestras, con escala propia por fila (derecha). La banda indica el IC y la línea vertical el valor observado.}
+\label{fig:bootstrap-correlaciones}
+\end{figure}
 
 % ==================================================================
 \section{Simulación Monte Carlo basada en parámetros de S1}
@@ -180,14 +232,17 @@ El archivo \var{S2/resultados\_validados.json} del repositorio reúne los result
 \toprule
 Resultado de S1 & Validación en S2 & Estado \\
 \midrule
-Proporción con EC (15,2\,\%) y presión sistólica por grupo & El Monte Carlo reproduce la captación y la carga observadas con diferencias de hasta 3 puntos en los cuatro umbrales & Robusto \\
+Proporción con EC (15,2\,\%) y presión sistólica por grupo & El Monte Carlo reproduce la captación y la carga observadas con diferencias de hasta 3 puntos en los cuatro umbrales & Validación parcial \\
 Presión sistólica como criterio único de priorización & Con 140\,mmHg alcanza al 51,9\,\% de los futuros casos; ningún umbral evita el dilema entre captación y carga & Cautela \\
-\multicolumn{3}{@{}l}{\pendiente{filas de las secciones 1, 2, 3 y 5}} \\
+Presión sistólica: diferencia de medias & Welch y permutación coinciden en rechazar igualdad de medias & Estable en decisión \\
+Tabaco y EC, global & Ji-cuadrado de S1 y permutación no rechazan independencia & Cautela: ajustar por edad \\
+Correlaciones de S1 & Cuatro IC bootstrap excluyen cero; frecuencia cardíaca no & Cuatro estables en signo \\
+\multicolumn{3}{@{}l}{\small\itshape Pendiente: validación de IC (sección 1) y análisis de robustez (sección 5)} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\textbf{Recomendaciones metodológicas para S3.} (1) Tratar los faltantes de glucosa (9,2\,\%) con un método de imputación explícito y compararlo con el análisis de casos completos. (2) Revisar el factor de inflación de la varianza de las presiones sistólica y diastólica ($r = 0{,}78$) antes de incluir ambas en la regresión. (3) No usar un umbral único de presión como regla de priorización: evaluar el modelo con sensibilidad, valor predictivo y curva ROC, no solo con exactitud. (4) Considerar la transformación logarítmica de la presión sistólica, porque la lognormal describe su distribución mejor que la normal.
+\textbf{Recomendaciones metodológicas para S3.} (1) Tratar los faltantes de glucosa (9,2\,\%) con un método de imputación explícito y compararlo con el análisis de casos completos. (2) Ajustar por edad la asociación tabaquismo--EC y no interpretar las pruebas por estrato como causalidad. (3) Revisar el factor de inflación de la varianza de las presiones sistólica y diastólica ($r = 0{,}78$) antes de incluir ambas en la regresión. (4) No usar un umbral único de presión como regla de priorización: evaluar el modelo con sensibilidad, valor predictivo y curva ROC, no solo con exactitud. (5) Considerar la transformación logarítmica de la presión sistólica, porque la lognormal describe su distribución mejor que la normal.
 
 \textbf{Reproducibilidad y uso de inteligencia artificial.} El análisis se hizo en Python con \var{pandas} (McKinney, 2010), NumPy (Harris et al., 2020), SciPy (Virtanen et al., 2020) y \var{matplotlib} (Hunter, 2007). El notebook \var{S2/Sumativa2\_Framingham.ipynb} sigue el orden del informe y \var{scripts/run\_all.py} lo ejecuta de principio a fin junto con las pruebas automatizadas. El equipo usó asistentes de IA generativa como apoyo; el detalle por integrante está en \var{DECLARACION-USO-IA.md}.
 

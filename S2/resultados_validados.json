@@ -1,15 +1,105 @@
 {
   "semilla": 42,
   "repeticiones": 10000,
-  "origen_de_parametros": "S1/resultados_s1.json",
+  "origen_de_parametros": "S1\\resultados_s1.json",
   "parametros_robustos": {
     "estado": "pendiente: se completa al integrar la sección 1 (bootstrap) y la 5 (robustez)"
   },
   "pruebas_validadas": {
-    "estado": "pendiente: se completa al integrar la sección 2 (permutación)"
+    "presion_sistolica": {
+      "diferencia_medias": 13.28517724502882,
+      "p_perm_bilateral": 9.999000099990002e-05,
+      "p_welch_s1": 1.2096163396951798e-30,
+      "n_con_ec": 644,
+      "n_sin_ec": 3594
+    },
+    "tabaquismo_global": {
+      "chi2_sin_yates": 1.6042792098599548,
+      "p_perm": 0.2146785321467853,
+      "p_parametrico_s1": 0.20529783701529145,
+      "v_cramer_s1": 0.019456266284899798
+    },
+    "tabaquismo_por_edad": {
+      "32–44": {
+        "chi2": 10.093247693424225,
+        "p_perm": 0.0020997900209979003,
+        "n": 1425,
+        "n_no_fuma": 564,
+        "n_fuma": 861,
+        "riesgo_no_fuma": 0.03900709219858156,
+        "riesgo_fuma": 0.08130081300813008
+      },
+      "45–54": {
+        "chi2": 8.159233052955049,
+        "p_perm": 0.0047995200479952005,
+        "n": 1496,
+        "n_no_fuma": 729,
+        "n_fuma": 767,
+        "riesgo_no_fuma": 0.12208504801097393,
+        "riesgo_fuma": 0.17470664928292046
+      },
+      "55–70": {
+        "chi2": 2.808239338416018,
+        "p_perm": 0.0938906109389061,
+        "n": 1317,
+        "n_no_fuma": 851,
+        "n_fuma": 466,
+        "riesgo_no_fuma": 0.23501762632197415,
+        "riesgo_fuma": 0.27682403433476394
+      }
+    }
   },
   "correlaciones_estables": {
-    "estado": "pendiente: se completa al integrar la sección 3 (correlaciones)"
+    "sysBP~diaBP": {
+      "r_s1": 0.7840020914320169,
+      "r_observado": 0.7840020914320165,
+      "ic_percentil_95": [
+        0.7686768564503137,
+        0.7986088160626056
+      ],
+      "estable_en_signo": true,
+      "n": 4238
+    },
+    "age~TenYearCHD": {
+      "r_s1": 0.2252561038305905,
+      "r_observado": 0.22525610383058975,
+      "ic_percentil_95": [
+        0.19623071222266789,
+        0.2534350920427029
+      ],
+      "estable_en_signo": true,
+      "n": 4238
+    },
+    "sysBP~TenYearCHD": {
+      "r_s1": 0.21642903925772902,
+      "r_observado": 0.2164290392577281,
+      "ic_percentil_95": [
+        0.1827289325320211,
+        0.24915573812990177
+      ],
+      "estable_en_signo": true,
+      "n": 4238
+    },
+    "diaBP~TenYearCHD": {
+      "r_s1": 0.1452991039980627,
+      "r_observado": 0.14529910399806306,
+      "ic_percentil_95": [
+        0.11038975821599573,
+        0.1784767966989027
+      ],
+      "estable_en_signo": true,
+      "n": 4238
+    },
+    "heartRate~TenYearCHD": {
+      "r_s1": 0.02291261251111805,
+      "r_observado": 0.02291261251111806,
+      "ic_percentil_95": [
+        -0.007649960450647807,
+        0.05338947909687921
+      ],
+      "estable_en_signo": false,
+      "n": 4237
+    }
   },
   "observaciones_influyentes": {
     "estado": "pendiente: se completa al integrar la sección 5 (jackknife)"
@@ -99,6 +189,8 @@
     "conclusión": "La presión sistólica sola alcanza a cerca de la mitad de los futuros casos con el umbral de 140 mmHg; se requiere un modelo multivariado."
   },
   "recomendaciones_s3": [
+    "Ajustar por edad la asociación tabaquismo–EC: la prueba global y las pruebas por estrato responden preguntas distintas; tratar las comparaciones por estrato como exploratorias.",
+    "No atribuir efecto causal a las correlaciones estables en signo; la correlación entre presiones puede generar colinealidad y la de frecuencia cardíaca incluye cero.",
     "Tratar los faltantes de glucosa (9,2 %) con un método de imputación explícito y comparar con el análisis de casos completos (indicación del docente).",
     "Revisar el VIF de las presiones sistólica y diastólica (r = 0,78) antes de incluir ambas en la regresión (indicación del docente).",
     "No usar un umbral único de presión sistólica como regla de priorización: evaluar el modelo con sensibilidad, valor predictivo y curva ROC, no solo con exactitud.",
