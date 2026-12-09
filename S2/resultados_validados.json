@@ -1,0 +1,107 @@
+{
+  "semilla": 42,
+  "repeticiones": 10000,
+  "origen_de_parametros": "S1/resultados_s1.json",
+  "parametros_robustos": {
+    "estado": "pendiente: se completa al integrar la sección 1 (bootstrap) y la 5 (robustez)"
+  },
+  "pruebas_validadas": {
+    "estado": "pendiente: se completa al integrar la sección 2 (permutación)"
+  },
+  "correlaciones_estables": {
+    "estado": "pendiente: se completa al integrar la sección 3 (correlaciones)"
+  },
+  "observaciones_influyentes": {
+    "estado": "pendiente: se completa al integrar la sección 5 (jackknife)"
+  },
+  "monte_carlo": {
+    "diseño": "cohortes de 1.000 personas; se prioriza a quienes tienen presión sistólica igual o mayor que el umbral",
+    "distribución": "lognormal con la media y la desviación estándar de S1 por grupo",
+    "umbral_base_mmHg": 140,
+    "captación": {
+      "iterations": 10000,
+      "mean": 0.5187050182955252,
+      "sd": 0.04043751373939441,
+      "mc_standard_error": 0.0004043751373939441,
+      "low": 0.4405594405594406,
+      "median": 0.5185185185185185,
+      "high": 0.598640574650913
+    },
+    "captación_teórica": 0.5184895054887817,
+    "carga_media": 0.32947869999999996,
+    "vpp_medio": 0.23925760828275908,
+    "probabilidad_de_captar_menos_de_la_mitad": 0.3044,
+    "escenarios_por_umbral": {
+      "120": {
+        "captación media": 0.8115329040164247,
+        "captación inf.": 0.75,
+        "captación sup.": 0.8709677419354839,
+        "P(captación ≥ meta)": 1.0,
+        "carga media": 0.6951191,
+        "VPP medio": 0.17741750590789143,
+        "priorizados por caso": 5.636678189468597
+      },
+      "130": {
+        "captación media": 0.6730154442161131,
+        "captación inf.": 0.5975590581377512,
+        "captación sup.": 0.746268656716418,
+        "P(captación ≥ meta)": 1.0,
+        "carga media": 0.5054803,
+        "VPP medio": 0.20234484349101148,
+        "priorizados por caso": 4.942364214128575
+      },
+      "140": {
+        "captación media": 0.5187050182955252,
+        "captación inf.": 0.4405594405594406,
+        "captación sup.": 0.598640574650913,
+        "P(captación ≥ meta)": 0.6956,
+        "carga media": 0.32947869999999996,
+        "VPP medio": 0.23925760828275908,
+        "priorizados por caso": 4.180082490602135
+      },
+      "160": {
+        "captación media": 0.24889271993953124,
+        "captación inf.": 0.18181818181818182,
+        "captación sup.": 0.32,
+        "P(captación ≥ meta)": 0.0,
+        "carga media": 0.1071681,
+        "VPP medio": 0.3529485139321202,
+        "priorizados por caso": 2.833598180880739
+      }
+    },
+    "observado_en_la_muestra": {
+      "120": {
+        "capture_rate": 0.8307453416149069,
+        "workload": 0.6982067012741859,
+        "ppv": 0.18080432578573843
+      },
+      "130": {
+        "capture_rate": 0.65527950310559,
+        "workload": 0.4747522416234073,
+        "ppv": 0.20974155069582506
+      },
+      "140": {
+        "capture_rate": 0.4922360248447205,
+        "workload": 0.30273714016045306,
+        "ppv": 0.24707716289945442
+      },
+      "160": {
+        "capture_rate": 0.22826086956521738,
+        "workload": 0.11278905143935819,
+        "ppv": 0.3075313807531381
+      }
+    },
+    "alternativa_normal": {
+      "capture_rate": 0.5541579092094374,
+      "workload": 0.3539093,
+      "ppv": 0.2379690977661131
+    },
+    "conclusión": "La presión sistólica sola alcanza a cerca de la mitad de los futuros casos con el umbral de 140 mmHg; se requiere un modelo multivariado."
+  },
+  "recomendaciones_s3": [
+    "Tratar los faltantes de glucosa (9,2 %) con un método de imputación explícito y comparar con el análisis de casos completos (indicación del docente).",
+    "Revisar el VIF de las presiones sistólica y diastólica (r = 0,78) antes de incluir ambas en la regresión (indicación del docente).",
+    "No usar un umbral único de presión sistólica como regla de priorización: evaluar el modelo con sensibilidad, valor predictivo y curva ROC, no solo con exactitud.",
+    "Considerar la transformación logarítmica de la presión sistólica: la lognormal describe mejor su distribución que la normal."
+  ]
+}
