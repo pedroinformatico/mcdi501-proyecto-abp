@@ -15,7 +15,7 @@ Un solo notebook, `Sumativa2_Framingham.ipynb`, con el orden del informe:
 | 5 | Análisis de robustez | Cristián Cordero | Lista |
 | 6 | Reporte de resultados validados para la Sumativa 3 | Equipo | Lista |
 
-Al ejecutarlo se regeneran las figuras del informe en `informe/figuras/` y el archivo `resultados_validados.json`. En esta rama las secciones 1 y 5 siguen pendientes de integración; no se deben presentar como terminadas.
+Al ejecutarlo se regeneran las figuras del informe en `informe/figuras/` y el archivo `resultados_validados.json`.
 
 ## Reproducir y comprobar las secciones de Felipe
 
@@ -29,7 +29,7 @@ python -m pytest tests/test_resampling.py -q
 python -m pytest -q
 ```
 
-Las pruebas de `test_resampling.py` verifican la estadística de ji-cuadrado sin corrección de Yates, el contraste bilateral reproducible y el remuestreo de pares completos para Pearson. Las cifras de las secciones 2 y 3 se contrastan con `S1/resultados_s1.json` y `data/raw/framingham.csv`. Ejecutar `python scripts/run_all.py` también vuelve a ejecutar y guardar los notebooks de otras secciones; hacerlo solo cuando se vaya a integrar la entrega grupal.
+Las pruebas de `test_resampling.py` verifican la estadística de ji-cuadrado sin corrección de Yates, el contraste bilateral reproducible y el remuestreo de pares completos para Pearson. Las cifras de las secciones 2 y 3 se contrastan con `S1/resultados_s1.json` y `data/raw/framingham.csv`. `python scripts/run_all.py` ejecuta además los notebooks completos.
 
 ## Resultados validados
 
@@ -37,7 +37,7 @@ Las pruebas de `test_resampling.py` verifican la estadística de ji-cuadrado sin
 
 ## Informe
 
-El informe fuente está en `informe/informe.tex`, sobre la plantilla LaTeX del docente. Por indicación del docente no lleva las instrucciones de la plantilla ni la caja de información. El PDF debe tener como máximo 7 páginas. **El `informe/informe.pdf` versionado en esta rama no se ha recompilado con las secciones 2 y 3 actuales**: no usarlo como versión final hasta regenerarlo desde el `.tex` y verificar la extensión. Se compila en Overleaf con pdfLaTeX o en local:
+El informe fuente está en `informe/informe.tex`, sobre la plantilla LaTeX del docente. Por indicación del docente no lleva las instrucciones de la plantilla ni la caja de información. El PDF debe tener como máximo 7 páginas. El PDF versionado está compilado con las seis secciones. Se compila en Overleaf con pdfLaTeX o en local:
 
 ```bash
 cd S2/informe
