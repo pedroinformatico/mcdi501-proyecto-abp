@@ -2,7 +2,7 @@
 
 Proyecto del ramo MCDI501 del Magíster en Ciencia de Datos e Inteligencia Artificial (UNAB, 2026). Aplica estadística descriptiva, inferencia, simulación y modelamiento a uno de los conjuntos de datos que entrega el curso, para apoyar una decisión bajo incertidumbre.
 
-**Estado:** Grupo 5. Dataset: Framingham Heart Study (riesgo de enfermedad coronaria a diez años). Sumativa 1 lista: carga y calidad, análisis exploratorio, intervalos y pruebas de hipótesis en `S1/`, con el informe en `S1/informe/`.
+**Estado:** Grupo 5. Dataset: Framingham Heart Study (riesgo de enfermedad coronaria a diez años). Sumativa 1 lista: carga y calidad, análisis exploratorio, intervalos y pruebas de hipótesis en `S1/`, con el informe en `S1/informe/`. Sumativa 2 en desarrollo en `S2/`: lista la simulación Monte Carlo; faltan *bootstrap*, permutación, correlaciones y robustez.
 
 ## Entregas
 
