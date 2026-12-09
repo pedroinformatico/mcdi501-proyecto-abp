@@ -28,16 +28,24 @@ Reglas:
 
 ### Cristián Cordero
 
-> Borrador al 2-dic-2026: revisar y ajustar antes de la entrega de la Sumativa 1.
+**Sumativa 1**
 
 - **Para qué la usé:**
   - Estudiar los conceptos del ramo (tipos de variables, intervalos de confianza y pruebas de hipótesis) a partir del material del docente.
   - Revisar el enunciado, la rúbrica y el informe de ejemplo del docente para proponer la pregunta, las variables y las hipótesis del proyecto.
-  - Escribir el borrador de las funciones de estimación y pruebas, sus pruebas automatizadas y el notebook `F2_03`.
+  - Escribir un borrador de las funciones de estimación y pruebas, que Pedro integró y reescribió en el notebook de la Sumativa 1.
   - Redactar el borrador del informe sobre la plantilla del docente.
 - **Qué hice yo:** propuse al equipo el reparto de tareas, la pregunta del proyecto, las variables para los intervalos y las dos hipótesis; decidí mantener la prueba del tabaco aunque no resultara significativa e interpretarla con la edad como variable de confusión; revisé y ajusté la redacción del informe.
 - **Cómo lo validé:** revisé que las cifras del informe coincidieran con las salidas de los notebooks y leí cada sección antes de enviarla al grupo.
 
+**Sumativa 2 (secciones 1 y 5: bootstrap y robustez)**
+
+- **Para qué la usé:**
+  - Estudiar el *bootstrap* (percentil y BCa), el *jackknife* y las pruebas robustas antes de aplicarlas.
+  - Escribir las funciones `analysis.bootstrap` y `analysis.robustness`, sus pruebas automatizadas, la figura y los notebooks de `S2/partes/`.
+  - Redactar el borrador de las secciones 1 y 5 del informe en LaTeX.
+- **Qué hice yo:** acordé con el equipo qué parámetros validar (incluidos los dos que pidió el docente), revisé la interpretación de cada resultado y decidí qué conclusiones pasan a la Sumativa 3.
+- **Cómo lo validé:** revisé los resultados de bootstrap y robustez con su interpretación, y que las cifras del informe coincidieran con las salidas de los notebooks.
 ### Felipe Contreras
 
 - **Para qué la usé**: 
