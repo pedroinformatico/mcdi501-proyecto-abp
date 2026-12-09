@@ -3,16 +3,325 @@
   "repeticiones": 10000,
   "origen_de_parametros": "S1/resultados_s1.json",
   "parametros_robustos": {
-    "estado": "pendiente: se completa al integrar la sección 1 (bootstrap) y la 5 (robustez)"
+    "intervalos_bootstrap": {
+      "Colesterol total medio (mg/dL)": {
+        "estimación": 236.72158548233045,
+        "IC clásico": [
+          235.37072329581974,
+          238.07244766884116
+        ],
+        "IC percentil": [
+          235.35481733524352,
+          238.06189111747852
+        ],
+        "IC BCa": [
+          235.3645212154263,
+          238.07725733935072
+        ],
+        "error estándar bootstrap": 0.6945787786790577,
+        "coincide con el clásico": true
+      },
+      "Presión sistólica media (mmHg)": {
+        "estimación": 132.35240679565834,
+        "IC clásico": [
+          131.6887160253133,
+          133.01609756600337
+        ],
+        "IC percentil": [
+          131.68566245870696,
+          133.0175908447381
+        ],
+        "IC BCa": [
+          131.6899095028372,
+          133.02262295511144
+        ],
+        "error estándar bootstrap": 0.34139547929522834,
+        "coincide con el clásico": true
+      },
+      "IMC medio (kg/m²)": {
+        "estimación": 25.80200758473572,
+        "IC clásico": [
+          25.678856014875183,
+          25.925159154596255
+        ],
+        "IC percentil": [
+          25.682503081298886,
+          25.925368037449633
+        ],
+        "IC BCa": [
+          25.683219329317016,
+          25.926597106775677
+        ],
+        "error estándar bootstrap": 0.062105967431549676,
+        "coincide con el clásico": true
+      },
+      "Proporción con EC a diez años": {
+        "estimación": 0.1519584709768759,
+        "IC clásico": [
+          0.14146612596495198,
+          0.16308119655092743
+        ],
+        "IC percentil": [
+          0.14134025483718735,
+          0.16304860783388392
+        ],
+        "IC BCa": [
+          0.1415762151958471,
+          0.16328456819254367
+        ],
+        "error estándar bootstrap": 0.005548558086418802,
+        "coincide con el clásico": true
+      },
+      "Diferencia de presión sistólica (mmHg)": {
+        "estimación": 13.28517724502882,
+        "IC clásico": [
+          11.114680829976429,
+          15.45567366008121
+        ],
+        "IC percentil": [
+          11.115084891745036,
+          15.438888474839027
+        ],
+        "IC BCa": [
+          11.14636914876369,
+          15.483332235528415
+        ],
+        "error estándar bootstrap": 1.103334290417849,
+        "coincide con el clásico": true
+      },
+      "d de Cohen de la presión sistólica": {
+        "estimación": 0.6173898104017582,
+        "IC clásico": [
+          0.5324980916701307,
+          0.7022815291333857
+        ],
+        "IC percentil": [
+          0.5175672591218157,
+          0.7157300064529032
+        ],
+        "IC BCa": [
+          0.5191851172403044,
+          0.7175471768771855
+        ],
+        "error estándar bootstrap": 0.05082018540320816,
+        "coincide con el clásico": false
+      }
+    },
+    "sensibilidad_a_atipicos": {
+      "totChol": {
+        "atípicos (Tukey)": 56,
+        "media": 236.72158548233045,
+        "media sin atípicos": 234.8927879961278,
+        "mediana": 234.0,
+        "cambio (% de la semiamplitud del IC de S1)": 135.38001910664636
+      },
+      "sysBP": {
+        "atípicos (Tukey)": 126,
+        "media": 132.35240679565834,
+        "media sin atípicos": 130.30192120622567,
+        "mediana": 128.0,
+        "cambio (% de la semiamplitud del IC de S1)": 308.9519518806474
+      },
+      "BMI": {
+        "atípicos (Tukey)": 97,
+        "media": 25.80200758473572,
+        "media sin atípicos": 25.492086365841825,
+        "mediana": 25.4,
+        "cambio (% de la semiamplitud del IC de S1)": 251.6583582693001
+      }
+    }
   },
   "pruebas_validadas": {
-    "estado": "pendiente: se completa al integrar la sección 2 (permutación)"
+    "presion_sistolica": {
+      "diferencia_medias": 13.28517724502882,
+      "p_perm_bilateral": 9.999000099990002e-05,
+      "p_welch_s1": 1.2096163396951798e-30,
+      "n_con_ec": 644,
+      "n_sin_ec": 3594,
+      "variantes_de_robustez": {
+        "Welch, datos completos (S1)": {
+          "diferencia": 13.28517724502882,
+          "p": 1.2096163396951798e-30,
+          "efecto": 0.6173898104017582,
+          "rechaza H0": true
+        },
+        "Welch, sin atípicos (Tukey)": {
+          "diferencia": 9.668872254858627,
+          "p": 1.0806441397920007e-25,
+          "efecto": 0.5239466958792045,
+          "rechaza H0": true
+        },
+        "Yuen, medias recortadas al 20 %": {
+          "diferencia": 12.667900786333277,
+          "p": 1.174694421862425e-26,
+          "efecto": null,
+          "rechaza H0": true
+        },
+        "Welch, logaritmo de la presión": {
+          "diferencia": 9.678463534927339,
+          "p": 1.5371464705708777e-32,
+          "efecto": 0.5994717550968012,
+          "rechaza H0": true
+        },
+        "Mann-Whitney (S1)": {
+          "diferencia": 12.0,
+          "p": 9.824997369701064e-37,
+          "efecto": 0.6563918210820657,
+          "rechaza H0": true
+        }
+      }
+    },
+    "tabaquismo_global": {
+      "chi2_sin_yates": 1.6042792098599548,
+      "p_perm": 0.2146785321467853,
+      "p_parametrico_s1": 0.20529783701529145,
+      "v_cramer_s1": 0.019456266284899798
+    },
+    "tabaquismo_por_edad": {
+      "32–44": {
+        "chi2": 10.093247693424225,
+        "p_perm": 0.0020997900209979003,
+        "n": 1425,
+        "n_no_fuma": 564,
+        "n_fuma": 861,
+        "riesgo_no_fuma": 0.03900709219858156,
+        "riesgo_fuma": 0.08130081300813008
+      },
+      "45–54": {
+        "chi2": 8.159233052955049,
+        "p_perm": 0.0047995200479952005,
+        "n": 1496,
+        "n_no_fuma": 729,
+        "n_fuma": 767,
+        "riesgo_no_fuma": 0.12208504801097393,
+        "riesgo_fuma": 0.17470664928292046
+      },
+      "55–70": {
+        "chi2": 2.808239338416018,
+        "p_perm": 0.0938906109389061,
+        "n": 1317,
+        "n_no_fuma": 851,
+        "n_fuma": 466,
+        "riesgo_no_fuma": 0.23501762632197415,
+        "riesgo_fuma": 0.27682403433476394
+      }
+    }
   },
   "correlaciones_estables": {
-    "estado": "pendiente: se completa al integrar la sección 3 (correlaciones)"
+    "sysBP~diaBP": {
+      "r_s1": 0.7840020914320169,
+      "r_observado": 0.7840020914320172,
+      "ic_percentil_95": [
+        0.7686768564503133,
+        0.7986088160626065
+      ],
+      "estable_en_signo": true,
+      "n": 4238
+    },
+    "age~TenYearCHD": {
+      "r_s1": 0.2252561038305905,
+      "r_observado": 0.22525610383059036,
+      "ic_percentil_95": [
+        0.1962307122226678,
+        0.25343509204270326
+      ],
+      "estable_en_signo": true,
+      "n": 4238
+    },
+    "sysBP~TenYearCHD": {
+      "r_s1": 0.21642903925772902,
+      "r_observado": 0.2164290392577291,
+      "ic_percentil_95": [
+        0.18272893253202113,
+        0.2491557381299018
+      ],
+      "estable_en_signo": true,
+      "n": 4238
+    },
+    "diaBP~TenYearCHD": {
+      "r_s1": 0.1452991039980627,
+      "r_observado": 0.14529910399806395,
+      "ic_percentil_95": [
+        0.1103897582159957,
+        0.1784767966989025
+      ],
+      "estable_en_signo": true,
+      "n": 4238
+    },
+    "heartRate~TenYearCHD": {
+      "r_s1": 0.02291261251111805,
+      "r_observado": 0.02291261251111794,
+      "ic_percentil_95": [
+        -0.007649960450647817,
+        0.0533894790968792
+      ],
+      "estable_en_signo": false,
+      "n": 4237
+    }
   },
   "observaciones_influyentes": {
-    "estado": "pendiente: se completa al integrar la sección 5 (jackknife)"
+    "jackknife": {
+      "media de totChol": {
+        "error estándar jackknife": 0.6890288271240076,
+        "error estándar clásico": 0.689028827124011,
+        "valor más influyente": 696.0,
+        "máx. cambio": -0.10969152484301503,
+        "máx. cambio (% de la semiamplitud)": 8.120112172682047
+      },
+      "media de sysBP": {
+        "error estándar jackknife": 0.3385272295563116,
+        "error estándar clásico": 0.3385272295563009,
+        "valor más influyente": 295.0,
+        "máx. cambio": -0.038387442342326494,
+        "máx. cambio (% de la semiamplitud)": 5.783934937406214
+      },
+      "media de BMI": {
+        "error estándar jackknife": 0.06281555803133286,
+        "error estándar clásico": 0.06281555803133101,
+        "valor más influyente": 56.8,
+        "máx. cambio": -0.007348978761324787,
+        "máx. cambio (% de la semiamplitud)": 5.967425969191638
+      },
+      "d de Cohen de sysBP": {
+        "error estándar jackknife": 0.05088783418912257,
+        "error estándar clásico": null,
+        "valor más influyente": 295.0,
+        "máx. cambio": -0.0074332376798549316,
+        "máx. cambio (% de la semiamplitud)": null
+      }
+    },
+    "mas_influyentes_en_d_de_cohen": [
+      {
+        "índice": 481,
+        "presión sistólica": 295.0,
+        "grupo": "con EC",
+        "cambio en d": -0.0074332376798549316
+      },
+      {
+        "índice": 3489,
+        "presión sistólica": 248.0,
+        "grupo": "con EC",
+        "cambio en d": -0.0059126710225183565
+      },
+      {
+        "índice": 864,
+        "presión sistólica": 244.0,
+        "grupo": "con EC",
+        "cambio en d": -0.005751406605689735
+      },
+      {
+        "índice": 2091,
+        "presión sistólica": 235.0,
+        "grupo": "con EC",
+        "cambio en d": -0.0053703511732783316
+      },
+      {
+        "índice": 3487,
+        "presión sistólica": 83.5,
+        "grupo": "con EC",
+        "cambio en d": 0.004846070334704189
+      }
+    ]
   },
   "monte_carlo": {
     "diseño": "cohortes de 1.000 personas; se prioriza a quienes tienen presión sistólica igual o mayor que el umbral",
@@ -99,9 +408,13 @@
     "conclusión": "La presión sistólica sola alcanza a cerca de la mitad de los futuros casos con el umbral de 140 mmHg; se requiere un modelo multivariado."
   },
   "recomendaciones_s3": [
+    "Ajustar por edad la asociación tabaquismo–EC: la prueba global y las pruebas por estrato responden preguntas distintas; tratar las comparaciones por estrato como exploratorias.",
+    "No atribuir efecto causal a las correlaciones estables en signo; la correlación entre presiones puede generar colinealidad y la de frecuencia cardíaca incluye cero.",
     "Tratar los faltantes de glucosa (9,2 %) con un método de imputación explícito y comparar con el análisis de casos completos (indicación del docente).",
     "Revisar el VIF de las presiones sistólica y diastólica (r = 0,78) antes de incluir ambas en la regresión (indicación del docente).",
     "No usar un umbral único de presión sistólica como regla de priorización: evaluar el modelo con sensibilidad, valor predictivo y curva ROC, no solo con exactitud.",
-    "Considerar la transformación logarítmica de la presión sistólica: la lognormal describe mejor su distribución que la normal."
+    "Considerar la transformación logarítmica de la presión sistólica: la lognormal describe mejor su distribución que la normal.",
+    "No excluir atípicos: son clínicamente plausibles y no hay observaciones influyentes aisladas; reportar la mediana junto a la media.",
+    "Reportar los tamaños de efecto con intervalos bootstrap cuando su fórmula clásica suponga normalidad (d de Cohen: 0,52 a 0,72)."
   ]
 }
