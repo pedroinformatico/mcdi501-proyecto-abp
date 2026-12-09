@@ -48,6 +48,8 @@ Reglas:
 - **Cómo lo validé:** revisé los resultados de bootstrap y robustez con su interpretación, y que las cifras del informe coincidieran con las salidas de los notebooks.
 ### Felipe Contreras
 
+**Sumativa 1**
+
 - **Para qué la usé**: 
   - Revisar el enunciado, la rúbrica y el ejemplo docente para orientar mi parte del análisis exploratorio.
   - Generar tablas descriptivas y gráficos a partir de framingham.csv.
@@ -65,6 +67,16 @@ Reglas:
   - Verifiqué en el registro de ejecución que las cuatro pruebas automatizadas pasaron.
   - Solicité cotejar los valores de las tablas 3 y 4 del notebook con los del informe grupal. La comparación confirmó que coincidían.
   - Pedí comprobar que las cuatro figuras del notebook siguieran el mismo orden y tuvieran las mismas frases de lectura que las del Word.
+
+**Sumativa 2 (secciones 2 y 3: permutación y correlaciones)**
+
+- **Para qué la usé:**
+  - Estudiar y aplicar pruebas de permutación y remuestreo bootstrap a resultados de la Sumativa 1.
+  - Preparar el código, las figuras y la redacción de mis secciones en el notebook y el informe grupal.
+  - Revisar la concordancia de los resultados con `framingham.csv`, la Sumativa 1, el material docente y la rúbrica.
+  - Mantener mis secciones separadas de los aportes de mis compañeros para su posterior integración por el equipo.
+- **Qué hice yo:** definí que se contrastaran la diferencia de presión sistólica con Welch y la asociación entre tabaquismo y enfermedad coronaria, tanto global como en los tramos de edad 32–44, 45–54 y 55–70 años. Indiqué las correlaciones de S1 que debía incluir mi sección, pedí comprobar que las cifras y figuras procedieran de los datos y solicité una rama dedicada únicamente a mi aporte.
+- **Cómo lo validé:** solicité ejecutar el notebook y las pruebas automatizadas, contrastar los valores del informe y las figuras con `framingham.csv` y `S1/resultados_s1.json`, y revisar el cumplimiento de mis tareas frente a la rúbrica. También pedí comprobar en Git que esta rama no modificara los archivos de análisis de mis compañeros.
 
 
 ### Pedro Hernández

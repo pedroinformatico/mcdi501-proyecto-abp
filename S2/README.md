@@ -8,18 +8,18 @@ Un solo notebook, `Sumativa2_Framingham.ipynb`, con el orden del informe:
 
 | Sección | Contenido | Responsable | Estado |
 |---|---|---|---|
-| 1 | *Bootstrap* de los intervalos de S1 (percentil y BCa) | Cristián Cordero | Lista en `partes/01_bootstrap.ipynb`; por integrar al notebook único |
-| 2 | Permutación de las pruebas de S1 | Felipe Contreras | Por desarrollar |
-| 3 | Estabilidad de las correlaciones de S1 | Felipe Contreras | Por desarrollar |
+| 1 | *Bootstrap* de los intervalos de S1 (percentil y BCa) | Cristián Cordero | Lista |
+| 2 | Permutación de las pruebas de S1 | Felipe Contreras | Lista |
+| 3 | Estabilidad de las correlaciones de S1 | Felipe Contreras | Lista |
 | 4 | Simulación Monte Carlo (funciones en `src/analysis/montecarlo.py`) | Pedro Hernández | Lista |
-| 5 | Análisis de robustez | Cristián Cordero | Lista en `partes/05_robustez.ipynb`; por integrar al notebook único |
-| 6 | Reporte de resultados validados para la Sumativa 3 | Equipo | Parcial: falta lo de las secciones 1, 2, 3 y 5 |
+| 5 | Análisis de robustez | Cristián Cordero | Lista |
+| 6 | Reporte de resultados validados para la Sumativa 3 | Equipo | Lista |
 
 Al ejecutarlo se regeneran las figuras del informe en `informe/figuras/` y el archivo `resultados_validados.json`.
 
 ## Resultados validados
 
-`resultados_validados.json` es el insumo de la Sumativa 3: parámetros robustos, pruebas validadas, correlaciones estables, observaciones influyentes, resultados del Monte Carlo y recomendaciones metodológicas. Las entradas de las secciones que aún no se integran están marcadas como pendientes.
+`resultados_validados.json` es el insumo de la Sumativa 3: parámetros robustos, pruebas validadas, correlaciones estables, observaciones influyentes, resultados del Monte Carlo y recomendaciones metodológicas.
 
 ## Informe
 
