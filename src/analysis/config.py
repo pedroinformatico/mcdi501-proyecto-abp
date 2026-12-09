@@ -13,7 +13,10 @@ DATA_DIR = PROJECT_ROOT / "data"
 RAW_DATA_DIR = DATA_DIR / "raw"  # copia del dataset original: nunca se modifica
 PROCESSED_DATA_DIR = DATA_DIR / "processed"  # salidas del análisis: se regeneran
 EVIDENCE_DIR = PROJECT_ROOT / "docs" / "evidencias"  # logs de ejecución
-FIGURES_DIR = PROJECT_ROOT / "S1" / "informe" / "figuras"  # figuras que cita el informe
+FIGURES_DIR = PROJECT_ROOT / "S1" / "informe" / "figuras"  # figuras que cita el informe de la Sumativa 1
+S1_RESULTS_PATH = PROJECT_ROOT / "S1" / "resultados_s1.json"  # cifras de la Sumativa 1: de aquí parte la Sumativa 2
+S2_FIGURES_DIR = PROJECT_ROOT / "S2" / "informe" / "figuras"  # figuras del informe de la Sumativa 2
+S2_VALIDATED_RESULTS_PATH = PROJECT_ROOT / "S2" / "resultados_validados.json"  # insumo de la Sumativa 3
 
 # Semilla única para que el remuestreo y las simulaciones sean reproducibles.
 RANDOM_SEED = 42
@@ -21,6 +24,9 @@ RANDOM_SEED = 42
 # Niveles por defecto de la inferencia; cada prueba justifica el suyo en el notebook.
 CONFIDENCE_LEVEL = 0.95
 SIGNIFICANCE_LEVEL = 0.05
+
+# Mínimo de remuestras, permutaciones e iteraciones que exige la Sumativa 2.
+RESAMPLING_ITERATIONS = 10_000
 
 # Dataset del proyecto: Framingham Heart Study (base 3 de las diez del curso).
 RAW_DATASET_PATH = RAW_DATA_DIR / "framingham.csv"
