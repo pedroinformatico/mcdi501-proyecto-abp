@@ -122,7 +122,7 @@ Este informe trabaja con el conjunto \textit{Framingham Heart Study} (Dileep, s.
 
 % ==================================================================
 \section{Validación de pruebas de hipótesis mediante permutación}
-Se validaron las dos comparaciones de S1 mediante 10.000 permutaciones y semilla 42. Se calculó $p=(b+1)/(10.001)$, donde $b$ es el número de estadísticos permutados al menos tan extremos como el observado. Para la presión sistólica se permutaron las etiquetas de enfermedad y se usó la diferencia de medias (con EC menos sin EC). La diferencia observada fue $13{,}285$ mmHg y $p$ bilateral fue $0{,}00010$ (límite de resolución con 10.000 permutaciones); concuerda en la decisión con Welch ($p=1{,}21\times10^{-30}$): ambos rechazan $H_0$.
+Se validaron las dos comparaciones de S1 mediante 10.000 permutaciones y semilla 42. Se calculó $p=(b+1)/(10.001)$, donde $b$ es el número de estadísticos permutados al menos tan extremos como el observado. Para la presión sistólica se permutaron las etiquetas de enfermedad y se usó la diferencia de medias (con EC menos sin EC). La diferencia observada fue $13{,}285$ mmHg y $p$ bilateral fue $0{,}00010$ (límite de resolución con 10.000 permutaciones); concuerda en la decisión con Welch ($p=1{,}21\times10^{-30}$): ambos rechazan $H_0$. Los valores $p$ no tienen la misma resolución numérica y se comparan aquí por su decisión y dirección, no por igualdad de magnitud.
 
 \begin{figure}[H]
 \centering
@@ -171,7 +171,7 @@ Correlación & $n$ & $r$ & IC 95\% inf. & IC 95\% sup. \\
 \end{tabular}
 \end{table}
 
-Cuatro intervalos no incluyen cero y conservan su signo; la correlación de frecuencia cardíaca es inestable porque su intervalo cruza cero. Las asociaciones con el desenlace son débiles y tienen mayor incertidumbre relativa que la relación entre presiones. La estabilidad estadística no implica utilidad predictiva suficiente; esto debe evaluarse en el modelo multivariado de S3.
+Cuatro intervalos no incluyen cero y conservan su signo; la correlación de frecuencia cardíaca es inestable porque su intervalo cruza cero. Las asociaciones con el desenlace son débiles y tienen mayor incertidumbre relativa que la relación entre presiones. El notebook muestra además las cinco distribuciones bootstrap completas; la figura del informe las resume junto a los IC en escala común. La estabilidad estadística no implica utilidad predictiva suficiente; esto debe evaluarse en el modelo multivariado de S3.
 
 \begin{figure}[H]
 \centering
