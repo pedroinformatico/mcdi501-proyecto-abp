@@ -17,13 +17,27 @@ Un solo notebook, `Sumativa2_Framingham.ipynb`, con el orden del informe:
 
 Al ejecutarlo se regeneran las figuras del informe en `informe/figuras/` y el archivo `resultados_validados.json`.
 
+## Reproducir y comprobar las secciones de Felipe
+
+Desde la raíz del repositorio, con Python 3.14 y un entorno virtual activo:
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip install -e .
+python scripts/check_environment.py
+python -m pytest tests/test_resampling.py -q
+python -m pytest -q
+```
+
+Las pruebas de `test_resampling.py` verifican la estadística de ji-cuadrado sin corrección de Yates, el contraste bilateral reproducible y el remuestreo de pares completos para Pearson. Las cifras de las secciones 2 y 3 se contrastan con `S1/resultados_s1.json` y `data/raw/framingham.csv`. `python scripts/run_all.py` ejecuta además los notebooks completos.
+
 ## Resultados validados
 
 `resultados_validados.json` es el insumo de la Sumativa 3: parámetros robustos, pruebas validadas, correlaciones estables, observaciones influyentes, resultados del Monte Carlo y recomendaciones metodológicas.
 
 ## Informe
 
-El informe está en `informe/`, sobre la plantilla LaTeX del docente: `informe.tex`, `logo_unab.png`, las figuras en `figuras/` y el PDF compilado. Por indicación del docente no lleva las instrucciones de la plantilla ni la caja de información. Máximo 7 páginas. Se compila en Overleaf con pdfLaTeX o en local:
+El informe fuente está en `informe/informe.tex`, sobre la plantilla LaTeX del docente. Por indicación del docente no lleva las instrucciones de la plantilla ni la caja de información. El PDF debe tener como máximo 7 páginas. El PDF versionado está compilado con las seis secciones. Se compila en Overleaf con pdfLaTeX o en local:
 
 ```bash
 cd S2/informe
