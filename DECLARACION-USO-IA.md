@@ -46,6 +46,7 @@ Reglas:
   - Redactar el borrador de las secciones 1 y 5 del informe en LaTeX.
 - **Qué hice yo:** acordé con el equipo qué parámetros validar (incluidos los dos que pidió el docente), revisé la interpretación de cada resultado y decidí qué conclusiones pasan a la Sumativa 3.
 - **Cómo lo validé:** revisé los resultados de bootstrap y robustez con su interpretación, y que las cifras del informe coincidieran con las salidas de los notebooks.
+
 ### Felipe Contreras
 
 **Sumativa 1**

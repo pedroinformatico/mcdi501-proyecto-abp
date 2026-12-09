@@ -2,6 +2,50 @@
 
 Cambios del proyecto por fase, del más reciente al más antiguo, con el commit donde se pueden verificar.
 
+## [S2] 2026-12-09 · Integración de la entrega
+
+### Agregado
+- Las seis secciones quedan en el notebook único `S2/Sumativa2_Framingham.ipynb`, que se ejecuta de principio a fin.
+- `S2/resultados_validados.json` completo: intervalos *bootstrap*, sensibilidad a atípicos, pruebas con permutación y variantes robustas, correlaciones, observaciones influyentes, Monte Carlo y recomendaciones para la Sumativa 3.
+
+### Cambiado
+- Se retira `S2/partes/`: la entrega lleva un solo notebook, como pide el docente.
+- El informe queda en siete páginas; se redujo el ancho de las figuras.
+- Los valores que no aplican (por ejemplo, el efecto en la prueba de Yuen) se guardan como nulos para que el JSON sea válido.
+
+## [S2] 2026-12-09 · Permutación y estabilidad de correlaciones (secciones 2 y 3)
+
+### Agregado
+- `analysis.resampling`: pruebas de permutación (diferencia de medias y ji-cuadrado con márgenes fijos) e intervalos *bootstrap* percentil de las correlaciones; pruebas en `tests/test_resampling.py`.
+- Secciones 2 y 3 del notebook y del informe, con la asociación tabaquismo-EC por tramo de edad.
+- Figuras `06_permutacion_presion.png`, `07_bootstrap_correlaciones.png` y `08_distribuciones_bootstrap_correlaciones.png`.
+
+## [S2] 2026-12-09 · Bootstrap y robustez (secciones 1 y 5)
+
+### Agregado
+- `analysis.bootstrap`: intervalos percentil y BCa (10.000 remuestras) de los cuatro intervalos de S1, la diferencia de presión y su d de Cohen, comparados con el clásico leído de `S1/resultados_s1.json`.
+- `analysis.robustness`: sensibilidad a atípicos (Tukey), cinco variantes de la prueba de presión (Welch, sin atípicos, Yuen, logaritmo y Mann-Whitney) y jackknife de las medias y de la d.
+- `analysis.figures_bootstrap` y la figura `S2/informe/figuras/01_bootstrap_distribuciones.png`.
+- Secciones 1 y 5 del notebook único (trabajadas primero en `S2/partes/`, que queda en el historial).
+- Catorce pruebas nuevas (`tests/test_bootstrap.py` y `tests/test_robustness.py`).
+- Secciones 1 y 5 del informe y sus filas en la tabla de resultados validados.
+
+## [S2] 2026-12-09 · Simulación Monte Carlo y estructura de la entrega
+
+### Agregado
+- `analysis.montecarlo`: simulación de un programa de prevención que prioriza por presión sistólica, con valores teóricos, curva de convergencia y escenarios por umbral; once pruebas nuevas (38 en total).
+- `analysis.figures_montecarlo`: distribución de la captación, convergencia y escenarios por umbral.
+- Notebook único `S2/Sumativa2_Framingham.ipynb` con las seis secciones del informe; desarrollada la sección 4.
+- `S2/resultados_validados.json`, insumo de la Sumativa 3, con el Monte Carlo y las recomendaciones.
+- Informe en LaTeX en `S2/informe/`, sin las instrucciones de la plantilla ni la caja de información, como pidió el docente.
+- `S1/resultados_s1.json` suma la media y la desviación de la presión sistólica por grupo y las correlaciones de Pearson, para que S2 lea todo de un solo archivo.
+
+### Decidido
+- Distribución lognormal para la presión sistólica en la simulación, umbral base de 140 mmHg y cohortes de 1.000 personas (ver `docs/decisiones.md`).
+
+### Pendiente
+- Secciones 1, 2, 3 y 5 (*bootstrap*, permutación, correlaciones y robustez) y sus filas en el reporte de resultados validados.
+
 ## [Estructura] 2026-12-02 · Una carpeta por sumativa
 
 ### Cambiado
@@ -23,32 +67,6 @@ Cambios del proyecto por fase, del más reciente al más antiguo, con el commit 
 ### Cambiado
 - Los tres notebooks de la entrega (`S1_01`, `S1_02` y `S1_03`) se unifican en `S1/Sumativa1_Framingham.ipynb`, con el orden del informe y sin la descriptiva repetida. Las versiones anteriores quedan en el historial.
 - Las figuras se generan en `S1/informe/figuras/`; se retira `S1/figuras/`.
-
-## [S2] 2026-12-09 · Bootstrap y robustez (secciones 1 y 5)
-
-### Agregado
-- `analysis.bootstrap`: intervalos percentil y BCa (10.000 remuestras) de los cuatro intervalos de S1, la diferencia de presión y su d de Cohen, comparados con el clásico leído de `S1/resultados_s1.json`.
-- `analysis.robustness`: sensibilidad a atípicos (Tukey), cinco variantes de la prueba de presión (Welch, sin atípicos, Yuen, logaritmo y Mann-Whitney) y jackknife de las medias y de la d.
-- `analysis.figures_bootstrap` y la figura `S2/informe/figuras/01_bootstrap_distribuciones.png`.
-- Notebooks de las partes `S2/partes/01_bootstrap.ipynb` y `S2/partes/05_robustez.ipynb`, para integrar al notebook único.
-- Catorce pruebas nuevas (`tests/test_bootstrap.py` y `tests/test_robustness.py`).
-- Secciones 1 y 5 del informe y sus filas en la tabla de resultados validados.
-
-## [S2] 2026-12-09 · Simulación Monte Carlo y estructura de la entrega
-
-### Agregado
-- `analysis.montecarlo`: simulación de un programa de prevención que prioriza por presión sistólica, con valores teóricos, curva de convergencia y escenarios por umbral; once pruebas nuevas (38 en total).
-- `analysis.figures_montecarlo`: distribución de la captación, convergencia y escenarios por umbral.
-- Notebook único `S2/Sumativa2_Framingham.ipynb` con las seis secciones del informe; desarrollada la sección 4.
-- `S2/resultados_validados.json`, insumo de la Sumativa 3, con el Monte Carlo y las recomendaciones.
-- Informe en LaTeX en `S2/informe/`, sin las instrucciones de la plantilla ni la caja de información, como pidió el docente.
-- `S1/resultados_s1.json` suma la media y la desviación de la presión sistólica por grupo y las correlaciones de Pearson, para que S2 lea todo de un solo archivo.
-
-### Decidido
-- Distribución lognormal para la presión sistólica en la simulación, umbral base de 140 mmHg y cohortes de 1.000 personas (ver `docs/decisiones.md`).
-
-### Pendiente
-- Secciones 1, 2, 3 y 5 (*bootstrap*, permutación, correlaciones y robustez) y sus filas en el reporte de resultados validados.
 
 ## [S1] 2026-12-02 · Análisis exploratorio (PR #2)
 
