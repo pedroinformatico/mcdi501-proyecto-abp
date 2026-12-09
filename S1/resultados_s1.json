@@ -98,5 +98,28 @@
     "min_expected": 88.43983010854177,
     "cramers_v": 0.0027496387994080454,
     "reject_null": false
+  },
+  "presion_sistolica_por_grupo": {
+    "con EC": {
+      "n": 644,
+      "media": 143.6187888198758,
+      "desviación estándar": 26.690282324040375
+    },
+    "sin EC": {
+      "n": 3594,
+      "media": 130.33361157484697,
+      "desviación estándar": 20.455231708208633
+    }
+  },
+  "correlaciones_pearson": {
+    "sysBP~diaBP": 0.7840020914320169,
+    "age~TenYearCHD": 0.2252561038305905,
+    "sysBP~TenYearCHD": 0.21642903925772902,
+    "diaBP~TenYearCHD": 0.1452991039980627,
+    "glucose~TenYearCHD": 0.12554400159795967,
+    "totChol~TenYearCHD": 0.08218428287803832,
+    "BMI~TenYearCHD": 0.07519192600398175,
+    "cigsPerDay~TenYearCHD": 0.05788425899574216,
+    "heartRate~TenYearCHD": 0.02291261251111805
   }
 }

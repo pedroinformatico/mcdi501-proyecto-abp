@@ -1,0 +1,217 @@
+% Informe de la Sumativa 2 de MCDI501 (Grupo 5), sobre la plantilla LaTeX del docente.
+% Por indicación del docente al corregir la Sumativa 1, no lleva las instrucciones de la plantilla
+% bajo cada título ni la caja de información de la evaluación.
+% Las cifras salen de S2/Sumativa2_Framingham.ipynb y S2/resultados_validados.json.
+% Compilar: tectonic informe.tex   (o pdflatex informe.tex, dos pasadas)
+\documentclass[11pt,a4paper]{article}
+
+% ===================== Codificación y fuentes =====================
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+\else
+  \usepackage{fontspec}
+\fi
+
+% ===================== Página y utilidades ========================
+\usepackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage[font=small,labelfont=bf,labelsep=colon,skip=4pt]{caption}
+
+% ===================== Etiquetas en español (sin babel) ===========
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\refname}{Bibliografía}
+
+% ===================== Escala de grises (sin color) ================
+\definecolor{negro}{RGB}{0,0,0}
+\definecolor{gris}{RGB}{90,90,90}
+\definecolor{grisclaro}{RGB}{150,150,150}
+\definecolor{fillgray}{RGB}{175,175,175}
+
+% ===================== Hipervínculos (negro) =======================
+\hypersetup{colorlinks=true, linkcolor=negro, urlcolor=negro, citecolor=negro}
+
+% ===================== Estilo de títulos ===========================
+\titleformat{\section}{\large\bfseries\color{negro}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{negro}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.0em}{0.3em}
+\titlespacing*{\subsection}{0pt}{0.7em}{0.2em}
+
+% ===================== Pie de página ===============================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\footnotesize\color{gris}Magíster en Ciencia de Datos e Inteligencia Artificial}
+\fancyfoot[R]{\footnotesize\color{gris}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ===================== Marcas de trabajo ===========================
+% Sección aún no integrada: se retira al unir el aporte de su responsable.
+\newcommand{\pendiente}[1]{{\small\itshape\color{gris}[\,Por desarrollar: #1\,]}\par}
+
+% ===================== Datos del grupo =============================
+\newcommand{\proyTitulo}{\parbox[t]{10.5cm}{\raggedright Riesgo de enfermedad coronaria a diez años en el estudio Framingham}}
+\newcommand{\proyIntegrantes}{\parbox[t]{10.5cm}{\raggedright Pedro Hernández Letelier, Felipe Contreras Saavedra y Cristián Cordero Placencia (Grupo 5)}}
+\newcommand{\proyDataset}{Framingham Heart Study (Kaggle)}
+\newcommand{\proyDocente}{Jean Paul Maidana González}
+\newcommand{\proyFecha}{09/12/2026}
+\newcommand{\proyRepo}{\url{https://github.com/pedroinformatico/mcdi501-proyecto-abp}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3em}
+\setlength{\textfloatsep}{6pt}
+\setlength{\intextsep}{6pt}
+\newcommand{\var}[1]{\texttt{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\sloppy
+
+\begin{document}
+\pagenumbering{gobble}
+
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1.0cm}
+\includegraphics[height=4.4cm]{logo_unab.png}\\[1.3cm]
+
+{\footnotesize\color{gris}\MakeUppercase{Magíster en Ciencia de Datos e Inteligencia Artificial}}\\[0.15cm]
+{\footnotesize\color{grisclaro}MCDI501: Estadística Computacional para la Toma de Decisiones}\\[2.0cm]
+
+{\Large\bfseries\color{negro} Evaluación Sumativa 2}\\[0.45cm]
+{\large\color{negro} Validación, Simulación y Métodos de Remuestreo}\\[1.0cm]
+
+{\small\itshape\color{gris} Informe técnico grupal \textperiodcentered\ 20\,\%}
+\end{center}
+
+\vspace{1.6cm}
+
+\begin{flushleft}
+\setlength{\extrarowheight}{5pt}
+\begin{tabular}{@{}>{\bfseries\color{negro}}l l@{}}
+Título del proyecto: & \proyTitulo \\
+Integrantes:         & \proyIntegrantes \\
+Dataset:             & \proyDataset \\
+Docente:             & \proyDocente \\
+Fecha:               & \proyFecha \\
+Repositorio GitHub:  & \proyRepo \\
+\end{tabular}
+\end{flushleft}
+
+\clearpage
+\pagenumbering{arabic}
+\tableofcontents
+
+\vspace{0.6em}
+Este informe trabaja con el conjunto \textit{Framingham Heart Study} (Dileep, s.\,f.) y se construye sobre los resultados de la Sumativa 1 (S1): los intervalos de confianza de la presión sistólica, el colesterol, el IMC y la proporción con enfermedad coronaria (EC) a diez años; la prueba \textit{t} de Welch de la presión sistólica; la prueba ji-cuadrado del tabaquismo, y las correlaciones. Todos los parámetros se leen del archivo \var{S1/resultados\_s1.json}; ninguno se escribe a mano. Cada experimento usa 10.000 repeticiones y la semilla 42.
+
+% ==================================================================
+\section{Validación de resultados de S1 mediante bootstrap}
+\pendiente{Cristián Cordero}
+
+% ==================================================================
+\section{Validación de pruebas de hipótesis mediante permutación}
+\pendiente{Felipe Contreras}
+
+% ==================================================================
+\section{Evaluación de estabilidad de correlaciones}
+\pendiente{Felipe Contreras}
+
+% ==================================================================
+\section{Simulación Monte Carlo basada en parámetros de S1}
+
+\textbf{Pregunta.} S1 mostró que la presión sistólica es la variable modificable que más separa a quienes desarrollan EC (13,3\,mmHg más en promedio; $d = 0{,}62$), pero también que las distribuciones de ambos grupos se traslapan. La simulación responde una pregunta de decisión: si un programa de prevención prioriza a quienes tienen la presión sistólica sobre un umbral, ¿qué fracción de los futuros casos alcanza, a cuánta gente debe atender y cuánto varía ese resultado de una cohorte a otra?
+
+\textbf{Diseño.} Se usa el método de Monte Carlo (Robert y Casella, 2004) solo con parámetros de S1. Cada iteración genera una cohorte de 1.000 personas. Cada persona desarrolla EC con la proporción estimada en S1 (15,2\,\%) y su presión sistólica se sortea de la distribución de su grupo, con la media y la desviación estándar de S1: 143,6 y 26,7\,mmHg con EC; 130,3 y 20,5\,mmHg sin EC. Como S1 midió asimetría positiva en ambos grupos (cerca de 1,0) y rechazó la normalidad, el escenario base usa una distribución lognormal con esos mismos momentos. El programa prioriza a quienes igualan o superan los 140\,mmHg, el umbral clásico de hipertensión. En cada cohorte se registran la \textit{captación} (fracción de los futuros casos sobre el umbral), la \textit{carga} (fracción de la cohorte priorizada) y el valor predictivo positivo (VPP, fracción de los priorizados que desarrolla EC). Se simularon 10.000 cohortes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figuras/04_montecarlo_distribucion_y_convergencia.png}
+\caption{(a) Captación de futuros casos en 10.000 cohortes simuladas, con su media y el intervalo que contiene al 95\,\% de las cohortes. (b) Convergencia de la media acumulada al valor teórico; la banda es de dos errores estándar de Monte Carlo.}\label{fig:montecarlo}
+\end{figure}
+
+\textbf{Resultados y convergencia.} La captación media es 51,9\,\% y el valor teórico que implican los parámetros, 51,8\,\%. Desde las 2.500 iteraciones la media acumulada queda a menos de 0,15 puntos porcentuales de ese valor y con 10.000 la diferencia es de 0,02 puntos, con un error estándar de Monte Carlo de 0,04 puntos (Figura~\ref{fig:montecarlo}b). La simulación es, entonces, mucho más precisa que la variación que mide: entre cohortes, la captación tiene una desviación de 4,0 puntos y el 95\,\% de las cohortes queda entre 44,1\,\% y 59,9\,\% (Figura~\ref{fig:montecarlo}a). En el 30,4\,\% de las cohortes el programa no alcanza ni a la mitad de los futuros casos. La carga media es 32,9\,\% (unas 330 personas) y el VPP, 23,9\,\%: se prioriza a 4,2 personas por cada futuro caso alcanzado.
+
+\textbf{Escenarios por umbral.} La decisión del programa es dónde fijar el umbral. La Tabla~\ref{tab:umbrales} repite la simulación con los cortes clínicos habituales (Whelton et al., 2018), sobre las mismas cohortes. Bajar el umbral a 120\,mmHg sube la captación a 81\,\%, pero obliga a atender al 70\,\% de la cohorte, con lo que el programa deja de priorizar. Subirlo a 160\,mmHg concentra el esfuerzo en el 11\,\% de la cohorte y eleva el VPP a 35\,\%, pero deja fuera a tres de cada cuatro futuros casos.
+
+\begin{table}[H]
+\centering\small
+\caption{Escenarios simulados según el umbral de presión sistólica (10.000 cohortes de 1.000 personas cada uno) y captación observada en la muestra.}\label{tab:umbrales}
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+Umbral & Captación media & 95\,\% de las cohortes & Carga & VPP & Captación observada \\
+\midrule
+120\,mmHg & 81,2\,\% & [75,0\,\%; 87,1\,\%] & 69,5\,\% & 17,7\,\% & 83,1\,\% \\
+130\,mmHg & 67,3\,\% & [59,8\,\%; 74,6\,\%] & 50,5\,\% & 20,2\,\% & 65,5\,\% \\
+140\,mmHg & 51,9\,\% & [44,1\,\%; 59,9\,\%] & 32,9\,\% & 23,9\,\% & 49,2\,\% \\
+160\,mmHg & 24,9\,\% & [18,2\,\%; 32,0\,\%] & 10,7\,\% & 35,3\,\% & 22,8\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Coherencia y sensibilidad al supuesto de distribución.} Como contraste, los mismos indicadores se midieron en la muestra. Con 140\,mmHg, la captación observada es 49,2\,\% y la carga, 30,3\,\%: el modelo lognormal las sobrestima en 2,6 y 2,7 puntos, y lo observado queda dentro del intervalo simulado en los cuatro umbrales. Con una distribución normal de iguales momentos la sobrestimación sube a 6,2 y 5,1 puntos, lo que respalda la elección de la lognormal. La conclusión no cambia con el supuesto.
+
+\textbf{Interpretación.} Con cualquier umbral, la presión sistólica sola deja fuera a una parte importante de los futuros casos o exige atender a casi toda la cohorte. Es la consecuencia práctica del traslape que S1 midió con $d = 0{,}62$: una diferencia de medias clara no basta para clasificar personas. Para la decisión de a quién priorizar, esto justifica el modelo de la Sumativa 3, que combina la presión con la edad, el sexo y los demás factores. La simulación tiene tres límites: supone que la población futura se parece a la muestra de Framingham, usa una sola medición de presión por persona y trata los parámetros de S1 como fijos, de modo que su incertidumbre es la variación entre cohortes y no la de la estimación.
+
+% ==================================================================
+\section{Análisis de robustez}
+\pendiente{Cristián Cordero}
+
+% ==================================================================
+\section{Preparación para la Sumativa 3}
+
+El archivo \var{S2/resultados\_validados.json} del repositorio reúne los resultados validados y es el insumo de la Sumativa 3. La Tabla~\ref{tab:validados} los resume.
+
+\begin{table}[H]
+\centering\small
+\caption{Reporte de resultados validados para la Sumativa 3.}\label{tab:validados}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm}Yl@{}}
+\toprule
+Resultado de S1 & Validación en S2 & Estado \\
+\midrule
+Proporción con EC (15,2\,\%) y presión sistólica por grupo & El Monte Carlo reproduce la captación y la carga observadas con diferencias de hasta 3 puntos en los cuatro umbrales & Robusto \\
+Presión sistólica como criterio único de priorización & Con 140\,mmHg alcanza al 51,9\,\% de los futuros casos; ningún umbral evita el dilema entre captación y carga & Cautela \\
+\multicolumn{3}{@{}l}{\pendiente{filas de las secciones 1, 2, 3 y 5}} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Recomendaciones metodológicas para S3.} (1) Tratar los faltantes de glucosa (9,2\,\%) con un método de imputación explícito y compararlo con el análisis de casos completos. (2) Revisar el factor de inflación de la varianza de las presiones sistólica y diastólica ($r = 0{,}78$) antes de incluir ambas en la regresión. (3) No usar un umbral único de presión como regla de priorización: evaluar el modelo con sensibilidad, valor predictivo y curva ROC, no solo con exactitud. (4) Considerar la transformación logarítmica de la presión sistólica, porque la lognormal describe su distribución mejor que la normal.
+
+\textbf{Reproducibilidad y uso de inteligencia artificial.} El análisis se hizo en Python con \var{pandas} (McKinney, 2010), NumPy (Harris et al., 2020), SciPy (Virtanen et al., 2020) y \var{matplotlib} (Hunter, 2007). El notebook \var{S2/Sumativa2\_Framingham.ipynb} sigue el orden del informe y \var{scripts/run\_all.py} lo ejecuta de principio a fin junto con las pruebas automatizadas. El equipo usó asistentes de IA generativa como apoyo; el detalle por integrante está en \var{DECLARACION-USO-IA.md}.
+
+% ==================================================================
+\section{Bibliografía (APA 7)}
+
+{\footnotesize\raggedright
+\setlength{\parskip}{0.2em}
+\everypar{\hangindent=1.2em\hangafter=1}
+
+Dileep. (s.\,f.). \textit{Heart disease prediction using logistic regression} [Conjunto de datos]. Kaggle. \url{https://www.kaggle.com/datasets/dileep070/heart-disease-prediction-using-logistic-regression}
+
+Harris, C. R., Millman, K. J., van der Walt, S. J., Gommers, R., Virtanen, P., Cournapeau, D., Wieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., van Kerkwijk, M. H., Brett, M., Haldane, A., del Río, J. F., Wiebe, M., Peterson, P., \ldots\ Oliphant, T. E. (2020). Array programming with NumPy. \textit{Nature, 585}(7825), 357-362. \url{https://doi.org/10.1038/s41586-020-2649-2}
+
+Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. \textit{Computing in Science \& Engineering, 9}(3), 90-95. \url{https://doi.org/10.1109/MCSE.2007.55}
+
+McKinney, W. (2010). Data structures for statistical computing in Python. En S. van der Walt y J. Millman (Eds.), \textit{Proceedings of the 9th Python in Science Conference} (pp. 56-61). \url{https://doi.org/10.25080/Majora-92bf1922-00a}
+
+Robert, C. P., y Casella, G. (2004). \textit{Monte Carlo statistical methods} (2.ª ed.). Springer. \url{https://doi.org/10.1007/978-1-4757-4145-2}
+
+Virtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D., Burovski, E., Peterson, P., Weckesser, W., Bright, J., van der Walt, S. J., Brett, M., Wilson, J., Millman, K. J., Mayorov, N., Nelson, A. R. J., Jones, E., Kern, R., Larson, E., \ldots\ SciPy 1.0 Contributors. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. \textit{Nature Methods, 17}(3), 261-272. \url{https://doi.org/10.1038/s41592-019-0686-2}
+
+Whelton, P. K., Carey, R. M., Aronow, W. S., Casey, D. E., Jr., Collins, K. J., Dennison Himmelfarb, C., DePalma, S. M., Gidding, S., Jamerson, K. A., Jones, D. W., MacLaughlin, E. J., Muntner, P., Ovbiagele, B., Smith, S. C., Jr., Spencer, C. C., Stafford, R. S., Taler, S. J., Thomas, R. J., Williams, K. A., Sr., \ldots\ Wright, J. T., Jr. (2018). 2017 ACC/AHA/AAPA/ABC/ACPM/AGS/APhA/ASH/ASPC/NMA/PCNA guideline for the prevention, detection, evaluation, and management of high blood pressure in adults. \textit{Hypertension, 71}(6), e13-e115. \url{https://doi.org/10.1161/HYP.0000000000000065}
+
+}
+
+\end{document}
