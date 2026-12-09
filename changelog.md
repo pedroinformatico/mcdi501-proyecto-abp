@@ -24,6 +24,22 @@ Cambios del proyecto por fase, del más reciente al más antiguo, con el commit 
 - Los tres notebooks de la entrega (`S1_01`, `S1_02` y `S1_03`) se unifican en `S1/Sumativa1_Framingham.ipynb`, con el orden del informe y sin la descriptiva repetida. Las versiones anteriores quedan en el historial.
 - Las figuras se generan en `S1/informe/figuras/`; se retira `S1/figuras/`.
 
+## [S2] 2026-12-09 · Simulación Monte Carlo y estructura de la entrega
+
+### Agregado
+- `analysis.montecarlo`: simulación de un programa de prevención que prioriza por presión sistólica, con valores teóricos, curva de convergencia y escenarios por umbral; once pruebas nuevas (38 en total).
+- `analysis.figures_montecarlo`: distribución de la captación, convergencia y escenarios por umbral.
+- Notebook único `S2/Sumativa2_Framingham.ipynb` con las seis secciones del informe; desarrollada la sección 4.
+- `S2/resultados_validados.json`, insumo de la Sumativa 3, con el Monte Carlo y las recomendaciones.
+- Informe en LaTeX en `S2/informe/`, sin las instrucciones de la plantilla ni la caja de información, como pidió el docente.
+- `S1/resultados_s1.json` suma la media y la desviación de la presión sistólica por grupo y las correlaciones de Pearson, para que S2 lea todo de un solo archivo.
+
+### Decidido
+- Distribución lognormal para la presión sistólica en la simulación, umbral base de 140 mmHg y cohortes de 1.000 personas (ver `docs/decisiones.md`).
+
+### Pendiente
+- Secciones 1, 2, 3 y 5 (*bootstrap*, permutación, correlaciones y robustez) y sus filas en el reporte de resultados validados.
+
 ## [S1] 2026-12-02 · Análisis exploratorio (PR #2)
 
 ### Agregado
