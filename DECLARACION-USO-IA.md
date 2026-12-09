@@ -66,9 +66,9 @@ Reglas:
   - Estudiar y aplicar pruebas de permutación y remuestreo bootstrap a resultados de la Sumativa 1.
   - Preparar el código, las figuras y la redacción de mis secciones en el notebook y el informe grupal.
   - Revisar la concordancia de los resultados con `framingham.csv`, la Sumativa 1, el material docente y la rúbrica.
-  - Integrar mi aporte con el trabajo de mis compañeros sin reemplazar sus análisis.
-- **Qué hice yo:** definí que se contrastaran la diferencia de presión sistólica con Welch y la asociación entre tabaquismo y enfermedad coronaria, tanto global como en los tramos de edad 32–44, 45–54 y 55–70 años. Indiqué las correlaciones de S1 que debía incluir mi sección, pedí comprobar que las cifras y figuras procedieran de los datos y revisé la integración antes de publicar la rama de trabajo.
-- **Cómo lo validé:** solicité ejecutar el notebook y las pruebas automatizadas, contrastar los valores del informe y las figuras con `framingham.csv` y `S1/resultados_s1.json`, y revisar el cumplimiento de mis tareas frente a la rúbrica. También pedí revisar en Git que los módulos de cálculo de mis compañeros permanecieran intactos; la única corrección en su notebook de robustez fue una cifra explicativa de 8 % a 8,2 % para ajustarla al cálculo.
+  - Mantener mis secciones separadas de los aportes de mis compañeros para su posterior integración por el equipo.
+- **Qué hice yo:** definí que se contrastaran la diferencia de presión sistólica con Welch y la asociación entre tabaquismo y enfermedad coronaria, tanto global como en los tramos de edad 32–44, 45–54 y 55–70 años. Indiqué las correlaciones de S1 que debía incluir mi sección, pedí comprobar que las cifras y figuras procedieran de los datos y solicité una rama dedicada únicamente a mi aporte.
+- **Cómo lo validé:** solicité ejecutar el notebook y las pruebas automatizadas, contrastar los valores del informe y las figuras con `framingham.csv` y `S1/resultados_s1.json`, y revisar el cumplimiento de mis tareas frente a la rúbrica. También pedí comprobar en Git que esta rama no modificara los archivos de análisis de mis compañeros.
 
 
 ### Pedro Hernández
