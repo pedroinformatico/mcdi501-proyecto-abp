@@ -82,6 +82,8 @@ Reglas:
 
 ### Pedro Hernández
 
+**Sumativa 1**
+
 - **Para qué la usé:**
   - Armar la estructura del repositorio, el entorno reproducible y la ejecución automática.
   - Comparar las diez bases de datos del curso: tamaño, tipos de variables, faltantes y balance de la variable objetivo.
@@ -90,3 +92,12 @@ Reglas:
   - Ordenar la documentación técnica (README, registro de decisiones y registro de cambios).
 - **Qué hice yo:** elegí el conjunto de datos con el equipo; definí la estructura del proyecto y el flujo de trabajo en ramas; revisé y uní los aportes del equipo; y decidí qué se aceptaba en cada cambio.
 - **Cómo lo validé:** ejecuté el proyecto completo en mi equipo (`scripts/run_all.py`, 22 pruebas), comparé las cifras del informe con las salidas de los notebooks y con `S1/resultados_s1.json`, y revisé cada cambio antes de subirlo.
+
+**Sumativa 2 (sección 4, reporte e integración)**
+
+- **Para qué la usé:**
+  - Escribir el módulo de la simulación Monte Carlo, sus pruebas y las figuras.
+  - Redactar el borrador de la sección 4 del informe y del reporte de resultados validados.
+  - Unir los aportes del equipo en el notebook único y en el informe en LaTeX.
+- **Qué hice yo:** definí la pregunta de decisión de la simulación y sus escenarios, revisé la interpretación y decidí qué se integraba de cada aporte.
+- **Cómo lo validé:** ejecuté el proyecto completo (`scripts/run_all.py`, 55 pruebas) y comparé las cifras del informe con las salidas del notebook y con `S2/resultados_validados.json`.
