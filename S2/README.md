@@ -8,11 +8,11 @@ Un solo notebook, `Sumativa2_Framingham.ipynb`, con el orden del informe:
 
 | Sección | Contenido | Responsable | Estado |
 |---|---|---|---|
-| 1 | *Bootstrap* de los intervalos de S1 (percentil y BCa) | Cristián Cordero | Por desarrollar |
+| 1 | *Bootstrap* de los intervalos de S1 (percentil y BCa) | Cristián Cordero | Lista en `partes/01_bootstrap.ipynb`; por integrar al notebook único |
 | 2 | Permutación de las pruebas de S1 | Felipe Contreras | Por desarrollar |
 | 3 | Estabilidad de las correlaciones de S1 | Felipe Contreras | Por desarrollar |
 | 4 | Simulación Monte Carlo (funciones en `src/analysis/montecarlo.py`) | Pedro Hernández | Lista |
-| 5 | Análisis de robustez | Cristián Cordero | Por desarrollar |
+| 5 | Análisis de robustez | Cristián Cordero | Lista en `partes/05_robustez.ipynb`; por integrar al notebook único |
 | 6 | Reporte de resultados validados para la Sumativa 3 | Equipo | Parcial: falta lo de las secciones 1, 2, 3 y 5 |
 
 Al ejecutarlo se regeneran las figuras del informe en `informe/figuras/` y el archivo `resultados_validados.json`.

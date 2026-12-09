@@ -24,6 +24,16 @@ Cambios del proyecto por fase, del más reciente al más antiguo, con el commit 
 - Los tres notebooks de la entrega (`S1_01`, `S1_02` y `S1_03`) se unifican en `S1/Sumativa1_Framingham.ipynb`, con el orden del informe y sin la descriptiva repetida. Las versiones anteriores quedan en el historial.
 - Las figuras se generan en `S1/informe/figuras/`; se retira `S1/figuras/`.
 
+## [S2] 2026-12-09 · Bootstrap y robustez (secciones 1 y 5)
+
+### Agregado
+- `analysis.bootstrap`: intervalos percentil y BCa (10.000 remuestras) de los cuatro intervalos de S1, la diferencia de presión y su d de Cohen, comparados con el clásico leído de `S1/resultados_s1.json`.
+- `analysis.robustness`: sensibilidad a atípicos (Tukey), cinco variantes de la prueba de presión (Welch, sin atípicos, Yuen, logaritmo y Mann-Whitney) y jackknife de las medias y de la d.
+- `analysis.figures_bootstrap` y la figura `S2/informe/figuras/01_bootstrap_distribuciones.png`.
+- Notebooks de las partes `S2/partes/01_bootstrap.ipynb` y `S2/partes/05_robustez.ipynb`, para integrar al notebook único.
+- Catorce pruebas nuevas (`tests/test_bootstrap.py` y `tests/test_robustness.py`).
+- Secciones 1 y 5 del informe y sus filas en la tabla de resultados validados.
+
 ## [S2] 2026-12-09 · Simulación Monte Carlo y estructura de la entrega
 
 ### Agregado
