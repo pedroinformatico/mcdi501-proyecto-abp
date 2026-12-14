@@ -17,6 +17,8 @@ FIGURES_DIR = PROJECT_ROOT / "S1" / "informe" / "figuras"  # figuras que cita el
 S1_RESULTS_PATH = PROJECT_ROOT / "S1" / "resultados_s1.json"  # cifras de la Sumativa 1: de aquí parte la Sumativa 2
 S2_FIGURES_DIR = PROJECT_ROOT / "S2" / "informe" / "figuras"  # figuras del informe de la Sumativa 2
 S2_VALIDATED_RESULTS_PATH = PROJECT_ROOT / "S2" / "resultados_validados.json"  # insumo de la Sumativa 3
+S3_FIGURES_DIR = PROJECT_ROOT / "S3" / "informe" / "figuras"  # figuras del informe de la Sumativa 3
+S3_MODEL_RESULTS_PATH = PROJECT_ROOT / "S3" / "resultados_modelos.json"  # cifras de los modelos que cita el informe
 
 # Semilla única para que el remuestreo y las simulaciones sean reproducibles.
 RANDOM_SEED = 42
@@ -24,6 +26,9 @@ RANDOM_SEED = 42
 # Niveles por defecto de la inferencia; cada prueba justifica el suyo en el notebook.
 CONFIDENCE_LEVEL = 0.95
 SIGNIFICANCE_LEVEL = 0.05
+
+# Partición de la Sumativa 3: 70 % para ajustar y 30 % para evaluar, estratificada por el desenlace.
+TEST_SIZE = 0.30
 
 # Mínimo de remuestras, permutaciones e iteraciones que exige la Sumativa 2.
 RESAMPLING_ITERATIONS = 10_000
