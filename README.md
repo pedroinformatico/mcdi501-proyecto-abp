@@ -2,7 +2,7 @@
 
 Proyecto del ramo MCDI501 del Magíster en Ciencia de Datos e Inteligencia Artificial (UNAB, 2026). Aplica estadística descriptiva, inferencia, simulación y modelamiento a uno de los conjuntos de datos que entrega el curso, para apoyar una decisión bajo incertidumbre.
 
-**Estado:** Grupo 5. Dataset: Framingham Heart Study (riesgo de enfermedad coronaria a diez años). Sumativa 1 lista: carga y calidad, análisis exploratorio, intervalos y pruebas de hipótesis en `S1/`, con el informe en `S1/informe/`. Sumativa 2 en desarrollo en `S2/`: lista la simulación Monte Carlo; faltan *bootstrap*, permutación, correlaciones y robustez.
+**Estado:** Grupo 5. Dataset: Framingham Heart Study (riesgo de enfermedad coronaria a diez años). Sumativa 1 y Sumativa 2 entregadas: análisis exploratorio, intervalos y pruebas de hipótesis en `S1/`; validación con *bootstrap*, permutación, Monte Carlo y robustez en `S2/`. Sumativa 3 en desarrollo en `S3/`: listos la preparación de los datos, los tres modelos logísticos, su diagnóstico y su desempeño; faltan la imputación por regresión, el *bootstrap* del modelo final y el informe integrado.
 
 ## Entregas
 
@@ -10,7 +10,7 @@ Proyecto del ramo MCDI501 del Magíster en Ciencia de Datos e Inteligencia Artif
 |---|---|---|---|
 | Sumativa 1 | `S1/` | Análisis exploratorio, intervalos de confianza y pruebas de hipótesis, con su informe | 2-dic |
 | Sumativa 2 | `S2/` | *Bootstrap*, pruebas de permutación, simulación Monte Carlo y robustez | 9-dic |
-| Sumativa 3 | `S3/` | Imputación de faltantes, regresión logística, informe final y video | 13-dic |
+| Sumativa 3 | `S3/` | Imputación de faltantes, regresión logística, informe final y video | 16-dic |
 
 ## Estructura
 
