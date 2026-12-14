@@ -1,0 +1,264 @@
+% Informe de la Sumativa 3 de MCDI501 (Grupo 5), sobre la plantilla LaTeX del docente.
+% Por indicación del docente al corregir la Sumativa 1, no lleva las instrucciones de la plantilla
+% bajo cada título ni la caja de información de la evaluación.
+% Las cifras y tablas de la sección 2 las exporta S3/Sumativa3_Framingham.ipynb a cifras_modelos.tex y tablas/:
+% no se escriben a mano. Para actualizarlas, ejecutar el notebook y volver a compilar.
+% Compilar: tectonic informe.tex   (o pdflatex informe.tex, dos pasadas)
+\documentclass[11pt,a4paper]{article}
+
+% ===================== Codificación y fuentes =====================
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+\else
+  \usepackage{fontspec}
+\fi
+
+% ===================== Página y utilidades ========================
+\usepackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage[font=small,labelfont=bf,labelsep=colon,skip=4pt]{caption}
+
+% ===================== Etiquetas en español (sin babel) ===========
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\refname}{Bibliografía}
+
+% ===================== Escala de grises (sin color) ================
+\definecolor{negro}{RGB}{0,0,0}
+\definecolor{gris}{RGB}{90,90,90}
+\definecolor{grisclaro}{RGB}{150,150,150}
+\definecolor{fillgray}{RGB}{175,175,175}
+
+% ===================== Hipervínculos (negro) =======================
+\hypersetup{colorlinks=true, linkcolor=negro, urlcolor=negro, citecolor=negro}
+
+% ===================== Estilo de títulos ===========================
+\titleformat{\section}{\large\bfseries\color{negro}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{negro}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.0em}{0.3em}
+\titlespacing*{\subsection}{0pt}{0.7em}{0.2em}
+
+% ===================== Pie de página ===============================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\footnotesize\color{gris}Magíster en Ciencia de Datos e Inteligencia Artificial}
+\fancyfoot[R]{\footnotesize\color{gris}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ===================== Marcas de trabajo ===========================
+% Sección aún no integrada: se retira al unir el aporte de su responsable.
+\newcommand{\pendiente}[1]{{\small\itshape\color{gris}[\,Por desarrollar: #1\,]}\par}
+
+% ===================== Datos del grupo =============================
+\newcommand{\proyTitulo}{\parbox[t]{10.5cm}{\raggedright Riesgo de enfermedad coronaria a diez años en el estudio Framingham}}
+\newcommand{\proyIntegrantes}{\parbox[t]{10.5cm}{\raggedright Pedro Hernández Letelier, Felipe Contreras Saavedra y Cristián Cordero Placencia (Grupo 5)}}
+\newcommand{\proyDataset}{Framingham Heart Study (Kaggle)}
+\newcommand{\proyDocente}{Jean Paul Maidana González}
+\newcommand{\proyFecha}{16/12/2026}
+\newcommand{\proyRepo}{\url{https://github.com/pedroinformatico/mcdi501-proyecto-abp}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3em}
+\setlength{\textfloatsep}{6pt}
+\setlength{\intextsep}{6pt}
+\newcommand{\var}[1]{\texttt{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\sloppy
+
+\input{cifras_modelos.tex}
+
+\begin{document}
+\pagenumbering{gobble}
+
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1.0cm}
+\includegraphics[height=4.4cm]{logo_unab.png}\\[1.3cm]
+
+{\footnotesize\color{gris}\MakeUppercase{Magíster en Ciencia de Datos e Inteligencia Artificial}}\\[0.15cm]
+{\footnotesize\color{grisclaro}MCDI501: Estadística Computacional para la Toma de Decisiones}\\[2.0cm]
+
+{\Large\bfseries\color{negro} Evaluación Sumativa 3}\\[0.45cm]
+{\large\color{negro} Modelamiento Predictivo Integrado}\\[1.0cm]
+
+{\small\itshape\color{gris} Informe técnico grupal \textperiodcentered\ 60\,\%}
+\end{center}
+
+\vspace{1.6cm}
+
+\begin{flushleft}
+\setlength{\extrarowheight}{5pt}
+\begin{tabular}{@{}>{\bfseries\color{negro}}l l@{}}
+Título del proyecto: & \proyTitulo \\
+Integrantes:         & \proyIntegrantes \\
+Dataset:             & \proyDataset \\
+Docente:             & \proyDocente \\
+Fecha:               & \proyFecha \\
+Repositorio GitHub:  & \proyRepo \\
+\end{tabular}
+\end{flushleft}
+
+\clearpage
+\pagenumbering{arabic}
+\tableofcontents
+
+\vspace{0.6em}
+Este informe cierra el proyecto sobre el conjunto \textit{Framingham Heart Study} (Dileep, s.\,f.). La Sumativa 1 (S1) describió los datos y encontró que quienes desarrollan enfermedad coronaria (EC) a diez años tienen 13,3 mmHg más de presión sistólica ($d = 0{,}62$). La Sumativa 2 (S2) validó esos resultados con remuestreo y simuló un programa que prioriza solo por presión: con 140 mmHg alcanza al 51,9\,\% de los futuros casos. Esta entrega (S3) responde si un modelo que combine las variables validadas ordena mejor el riesgo que la presión sola. Los resultados previos se leen de \var{S1/resultados\_s1.json} y \var{S2/resultados\_validados.json}; la semilla es 42 en todo el análisis.
+
+% ==================================================================
+\section{Manejo inteligente de datos faltantes}
+
+\subsection{Referencia al análisis de faltantes de S1}
+\pendiente{Felipe Contreras}
+
+\subsection{Imputación mediante regresión lineal múltiple}
+\pendiente{Felipe Contreras}
+
+\subsection{Comparación de estrategias de imputación}
+\pendiente{Felipe Contreras}
+
+% ==================================================================
+\section{Clasificación mediante regresión logística}
+
+\subsection{Preparación de datos informada por S1}
+
+Los modelos de esta versión usan el conjunto con \conjuntoModelos. Cada decisión de la preparación responde a un resultado anterior:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.1em,topsep=0.2em]
+\item \textbf{Partición 70/30 estratificada.} S1 mostró que solo el 15,2\,\% desarrolla EC. Al estratificar por el desenlace quedan \nEntrenamiento\ personas para entrenar (\casosEntrenamiento\ de casos) y \nPrueba\ para probar (\casosPrueba).
+\item \textbf{Una sola presión.} La correlación de 0,78 entre las presiones sistólica y diastólica, que S2 confirmó estable (0,77 a 0,80), se traduce en un VIF de \vifSistolicaCon\ para la sistólica, que baja a \vifSistolicaSin\ al retirar la diastólica. Se conserva la sistólica, en logaritmo, como recomendó S2.
+\item \textbf{Sin excluir atípicos.} En S2 las cinco variantes robustas rechazaron la igualdad de medias y ninguna observación movió la $d$ de Cohen más de 0,007.
+\item \textbf{Estandarización.} Cada predictor se centra y escala con la media y la desviación del entrenamiento, de modo que la muestra de prueba no interviene en el ajuste. Las variables categóricas son binarias y la educación es ordinal, por lo que no requieren otra codificación.
+\item \textbf{Clases ponderadas al clasificar.} Cada caso pesa \pesoCasos\ veces en el ajuste que se usa para predecir. Los coeficientes y sus intervalos provienen del ajuste por máxima verosimilitud sin ponderar.
+\end{itemize}
+
+\subsection{Selección de variables informada por S1 y S2}
+
+Se ajustaron tres modelos con criterios distintos (Hosmer et al., 2013), usando solo el entrenamiento:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.1em,topsep=0.2em]
+\item \textbf{M1, variables validadas.} Edad y presión sistólica, cuyas correlaciones con la EC resultaron estables en S2, más el tabaquismo, que S2 encontró asociado a la EC dentro de los tramos de edad. Queda fuera la frecuencia cardíaca, cuyo intervalo \textit{bootstrap} incluyó el cero.
+\item \textbf{M2, \textit{stepwise} por AIC.} Selección hacia adelante entre los 14 predictores candidatos según el criterio de Akaike (1974).
+\item \textbf{M3, reducido por BIC.} La misma selección con el criterio bayesiano (Schwarz, 1978), que penaliza cada variable con $\ln n = \lnN$ en vez de 2.
+\end{itemize}
+
+\begin{table}[H]
+\centering\small
+\caption{\textit{Odds ratios} por desviación estándar con su intervalo de Wald al 95\,\%, y criterios de ajuste de los tres modelos.}\label{tab:modelos}
+\input{tablas/modelos.tex}
+\end{table}
+
+La edad y la presión sistólica conservan en los tres modelos un efecto de tamaño similar (Tabla~\ref{tab:modelos}): lo que S1 describió y S2 validó se sostiene al ajustar por otras variables. Los dos criterios automáticos prefieren los cigarrillos por día a la variable binaria de tabaquismo y agregan la glucosa y el sexo; el AIC suma además tres variables de efecto pequeño. La prueba de razón de verosimilitud indica que esas tres mejoran el ajuste ($\chi^2 = \lrEstadistico$, \lrGrados\ g.\,l., $p = \lrP$), pero el BIC es menor sin ellas (\bicFinal\ frente a \bicMdos) y el AUC en validación cruzada de cinco particiones es prácticamente el mismo (\aucCvFinal\ frente a \aucCvMdos, con una desviación entre particiones de \aucCvDesv).
+
+\textbf{Modelo final.} Se eligió \modeloFinal\ antes de mirar la muestra de prueba, por ser el de menor BIC sin perder discriminación en la validación cruzada. La Tabla~\ref{tab:final} expresa sus \textit{odds ratios} en unidades que se pueden leer en la práctica: diez años más de edad duplican la chance de EC, y un 10\,\% más de presión sistólica la aumenta cerca de un 30\,\%.
+
+\begin{table}[H]
+\centering\small
+\caption{Modelo final (\modeloFinal): \textit{odds ratios} en unidades originales y factor de inflación de la varianza.}\label{tab:final}
+\input{tablas/modelo_final.tex}
+\end{table}
+
+\textbf{El tabaquismo, resuelto.} En S1 el tabaquismo no se asoció con la EC y S2 mostró que la asociación aparecía dentro de cada tramo de edad. El modelo lo confirma y lo explica: sin ajustar, el \textit{odds ratio} de fumar es \orTabacoCrudo\ ($p = \pTabacoCrudo$); ajustado por edad y presión sube a \orTabacoAjustado\ (\orTabacoAjustadoInf\ a \orTabacoAjustadoSup; $p$ \pTabacoAjustado). Quienes fuman son en promedio más jóvenes (\edadFuma\ frente a \edadNoFuma\ años) y la edad ocultaba el efecto. La interacción entre edad y tabaquismo no es significativa ($p = \pInteraccion$): el efecto relativo del tabaco no cambia con la edad.
+
+\subsection{Evaluación de estabilidad mediante bootstrap}
+\pendiente{Cristián Cordero}
+
+\subsection{Diagnóstico de supuestos}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figuras/02_diagnostico_modelo_final.png}
+\caption{Diagnóstico del modelo final en la muestra de entrenamiento.}\label{fig:diagnostico}
+\end{figure}
+
+\textbf{Multicolinealidad.} El mayor VIF es \vifMaximoFinal\ (Figura~\ref{fig:diagnostico}a): al conservar una sola presión, el problema anticipado en S1 desaparece.
+
+\textbf{Linealidad en el logit.} La prueba de Box y Tidwell (1962) no rechaza la linealidad de la presión sistólica en su escala original ($p = \pBoxTidwellSistolica$) ni en logaritmo ($p = \pBoxTidwellLog$), y el logit observado por decil sigue la recta (Figura~\ref{fig:diagnostico}b). Los datos no obligan a transformar; se mantiene el logaritmo por coherencia con S2. La edad muestra una curvatura leve ($p = \pBoxTidwellEdad$), que se anota como limitación.
+
+\textbf{Residuos y observaciones influyentes.} La mayor distancia de Cook es \cookMaximo, muy lejos de 1 (Figura~\ref{fig:diagnostico}c). Superan el límite de $4/n$ \cookSobreLimite\ observaciones y \pearsonSobreTres\ tienen un residuo de Pearson mayor que 3 en valor absoluto; el \casosSobreLimite\ de las primeras son casos de EC a los que el modelo asignaba riesgo bajo, algo esperable con un desenlace poco frecuente. Las más influyentes son personas con glucosa muy alta: al quitar las diez primeras, el coeficiente de la \variableMenosEstable\ es el que más se mueve (\cambioMaximoCoeficiente\ errores estándar) y su \textit{odds ratio} por desviación estándar pasa de \orMenosEstable\ a \orMenosEstableSinInfluyentes\ (\orMenosEstableSinInfluyentesInf\ a \orMenosEstableSinInfluyentesSup), sin cambiar de signo. Igual que en S2, no se excluyen observaciones.
+
+\subsection{Evaluación de desempeño predictivo}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Matriz de confusión y métricas de los tres modelos con umbral de 0,5 y clases ponderadas.}\label{tab:desempeno}
+\input{tablas/desempeno.tex}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figuras/01_roc_y_matrices_de_confusion.png}
+\caption{Curvas ROC de los tres modelos en prueba y matrices de confusión del modelo final.}\label{fig:roc}
+\end{figure}
+
+La muestra de prueba confirma la elección: \modeloFinal\ alcanza un AUC de \aucPruebaFinal, frente a \aucPruebaMdos\ de M2 y \aucPruebaMuno\ de M1 (Tabla~\ref{tab:desempeno} y Figura~\ref{fig:roc}). Las tres variables adicionales de M2 mejoran el ajuste dentro de la muestra, pero no la predicción fuera de ella. El AUC baja de \aucEntrenamientoFinal\ en entrenamiento a \aucPruebaFinal\ en prueba, algo menos que en la validación cruzada (\aucCvFinal): hay un sobreajuste leve, que no cambia el orden entre los modelos.
+
+Con el umbral de 0,5 el modelo final detecta al \sensibilidadFinal\ de los futuros casos, con una precisión de \precisionFinal\ y una exactitud de \exactitudFinal. Sin ponderar las clases, el mismo modelo conserva su AUC (\aucSinPonderar) pero detecta solo al \sensibilidadSinPonderar\ de los casos, aunque su exactitud sube a \exactitudSinPonderar: con un desenlace que ocurre en el 15\,\% de las personas, la exactitud sola engaña, como advirtió S2.
+
+\textbf{Frente al programa simulado en S2.} En la muestra de prueba, priorizar a quienes tienen 140 mmHg o más significa atender al \cargaPresion\ de las personas y alcanza al \captacionPresion\ de los futuros casos. Atendiendo a esa misma fracción, pero ordenada por el riesgo que estima el modelo, se alcanza al \captacionModelo: \casosAdicionales\ casos más de \casosPruebaTotal, y el valor predictivo positivo sube de \vppPresion\ a \vppModelo\ (Figura~\ref{fig:captacion}). El modelo supera a la presión sola en casi todo el rango de carga, pero no elimina el dilema que mostró el Monte Carlo: cerca de tres de cada cuatro personas priorizadas no desarrollarán la enfermedad.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.58\textwidth]{figuras/03_captacion_modelo_frente_a_presion.png}
+\caption{Futuros casos alcanzados según la fracción de personas priorizada: modelo final frente a la presión sistólica sola.}\label{fig:captacion}
+\end{figure}
+
+% ==================================================================
+\section{Análisis comparativo del impacto de la imputación}
+\pendiente{Felipe Contreras}
+
+% ==================================================================
+\section{Informe final integrado}
+\pendiente{Equipo: resumen ejecutivo, discusión y conclusiones, una vez integradas las secciones 1, 2.3 y 3}
+
+% ==================================================================
+\section{Presentación del proyecto}
+\pendiente{Equipo: enlace al video de 10 minutos}
+
+\textbf{Reproducibilidad y uso de inteligencia artificial.} El análisis se hizo en Python con \var{pandas} (McKinney, 2010), NumPy (Harris et al., 2020), SciPy (Virtanen et al., 2020), \var{statsmodels} (Seabold y Perktold, 2010) para la inferencia, \var{scikit-learn} (Pedregosa et al., 2011) para la clasificación y \var{matplotlib} (Hunter, 2007). El notebook \var{S3/Sumativa3\_Framingham.ipynb} sigue el orden del informe y exporta sus cifras y tablas; \var{scripts/run\_all.py} lo ejecuta de principio a fin junto con las pruebas automatizadas. El equipo usó asistentes de IA generativa como apoyo; el detalle por integrante está en \var{DECLARACION-USO-IA.md}.
+
+% ==================================================================
+\section{Bibliografía (APA 7)}
+
+{\footnotesize\raggedright
+\setlength{\parskip}{0.2em}
+\everypar{\hangindent=1.2em\hangafter=1}
+
+Akaike, H. (1974). A new look at the statistical model identification. \textit{IEEE Transactions on Automatic Control, 19}(6), 716-723. \url{https://doi.org/10.1109/TAC.1974.1100705}
+
+Box, G. E. P., y Tidwell, P. W. (1962). Transformation of the independent variables. \textit{Technometrics, 4}(4), 531-550. \url{https://doi.org/10.1080/00401706.1962.10490038}
+
+Dileep. (s.\,f.). \textit{Heart disease prediction using logistic regression} [Conjunto de datos]. Kaggle. \url{https://www.kaggle.com/datasets/dileep070/heart-disease-prediction-using-logistic-regression}
+
+Harris, C. R., Millman, K. J., van der Walt, S. J., Gommers, R., Virtanen, P., Cournapeau, D., Wieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., van Kerkwijk, M. H., Brett, M., Haldane, A., del Río, J. F., Wiebe, M., Peterson, P., \ldots\ Oliphant, T. E. (2020). Array programming with NumPy. \textit{Nature, 585}(7825), 357-362. \url{https://doi.org/10.1038/s41586-020-2649-2}
+
+Hosmer, D. W., Lemeshow, S., y Sturdivant, R. X. (2013). \textit{Applied logistic regression} (3.ª ed.). Wiley. \url{https://doi.org/10.1002/9781118548387}
+
+Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. \textit{Computing in Science \& Engineering, 9}(3), 90-95. \url{https://doi.org/10.1109/MCSE.2007.55}
+
+McKinney, W. (2010). Data structures for statistical computing in Python. En S. van der Walt y J. Millman (Eds.), \textit{Proceedings of the 9th Python in Science Conference} (pp. 56-61). \url{https://doi.org/10.25080/Majora-92bf1922-00a}
+
+Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., y Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. \textit{Journal of Machine Learning Research, 12}, 2825-2830.
+
+Schwarz, G. (1978). Estimating the dimension of a model. \textit{The Annals of Statistics, 6}(2), 461-464. \url{https://doi.org/10.1214/aos/1176344136}
+
+Seabold, S., y Perktold, J. (2010). Statsmodels: Econometric and statistical modeling with Python. En S. van der Walt y J. Millman (Eds.), \textit{Proceedings of the 9th Python in Science Conference} (pp. 92-96). \url{https://doi.org/10.25080/Majora-92bf1922-011}
+
+Virtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D., Burovski, E., Peterson, P., Weckesser, W., Bright, J., van der Walt, S. J., Brett, M., Wilson, J., Millman, K. J., Mayorov, N., Nelson, A. R. J., Jones, E., Kern, R., Larson, E., \ldots\ SciPy 1.0 Contributors. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. \textit{Nature Methods, 17}(3), 261-272. \url{https://doi.org/10.1038/s41592-019-0686-2}
+}
+
+\end{document}

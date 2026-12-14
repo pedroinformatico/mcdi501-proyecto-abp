@@ -1,6 +1,6 @@
 # Registro del entorno
 
-Generado por `scripts/check_environment.py --write` el 2026-11-23 09:31.
+Generado por `scripts/check_environment.py --write` el 2026-12-14 11:23.
 
 | Elemento | Valor |
 |---|---|
@@ -15,6 +15,8 @@ Generado por `scripts/check_environment.py --write` el 2026-11-23 09:31.
 | pandas | 3.1.0 | 3.1.0 | ok |
 | matplotlib | 3.11.2 | 3.11.2 | ok |
 | scipy | 1.18.1 | 1.18.1 | ok |
+| statsmodels | 0.15.0 | 0.15.0 | ok |
+| scikit-learn | 1.10.0 | 1.10.0 | ok |
 | jupyterlab | 4.6.5 | 4.6.5 | ok |
 | ipykernel | 7.4.0 | 7.4.0 | ok |
 | nbconvert | 7.17.2 | 7.17.2 | ok |
