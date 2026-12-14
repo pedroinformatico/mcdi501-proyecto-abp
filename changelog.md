@@ -2,6 +2,19 @@
 
 Cambios del proyecto por fase, del más reciente al más antiguo, con el commit donde se pueden verificar.
 
+## [S3] 2026-12-14 · Modelos logísticos (secciones 2.1, 2.2, 2.4 y 2.5)
+
+### Agregado
+- `analysis.preparation`: estrategias de eliminación e imputación simple, logaritmo de la presión sistólica, partición 70/30 estratificada y estandarización con los parámetros del entrenamiento.
+- `analysis.logistic`: ajuste logístico, selección hacia adelante por AIC o BIC, *odds ratios*, VIF, prueba de Box-Tidwell, observaciones influyentes, métricas de clasificación, validación cruzada y comparación con una regla de priorización.
+- `analysis.figures_logistic` y `analysis.report`, que exporta las cifras y tablas del notebook al informe en LaTeX.
+- Notebook maestro `S3/Sumativa3_Framingham.ipynb` con las secciones de modelos y los espacios de las secciones 1, 2.3 y 3.
+- `S3/resultados_modelos.json` e informe `S3/informe/informe.tex` con la sección 2 redactada.
+- Dependencias nuevas: `statsmodels` y `scikit-learn`.
+
+### Cambiado
+- El README principal refleja que las Sumativas 1 y 2 están entregadas y el plazo nuevo de la Sumativa 3.
+
 ## [S2] 2026-12-09 · Integración de la entrega
 
 ### Agregado
