@@ -2,6 +2,17 @@
 
 Cambios del proyecto por fase, del más reciente al más antiguo, con el commit donde se pueden verificar.
 
+## [S3] 2026-12-16 · Estabilidad del modelo final mediante bootstrap (sección 2.3)
+
+### Agregado
+- `analysis.model_bootstrap`: *bootstrap* estratificado del modelo logístico con reajuste en cada remuestra, tabla de estabilidad frente a Wald, *odds ratios* en unidades originales y entradas para el archivo de resultados.
+- `analysis.figures_logistic.plot_bootstrap_odds_ratios` y la figura `S3/informe/figuras/04_bootstrap_odds_ratios.png`.
+- `tests/test_model_bootstrap.py` (5 pruebas).
+- Sección 2.3 del notebook maestro, `S3/resultados_bootstrap.json`, `S3/informe/cifras_bootstrap.tex` y `S3/informe/tablas/bootstrap.tex`.
+
+### Cambiado
+- `S3/informe/informe.tex`: sección 2.3 redactada y referencia de Efron y Tibshirani (1993).
+
 ## [S3] 2026-12-14 · Modelos logísticos (secciones 2.1, 2.2, 2.4 y 2.5)
 
 ### Agregado

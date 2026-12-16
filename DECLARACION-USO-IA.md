@@ -47,6 +47,15 @@ Reglas:
 - **Qué hice yo:** acordé con el equipo qué parámetros validar (incluidos los dos que pidió el docente), revisé la interpretación de cada resultado y decidí qué conclusiones pasan a la Sumativa 3.
 - **Cómo lo validé:** revisé los resultados de bootstrap y robustez con su interpretación, y que las cifras del informe coincidieran con las salidas de los notebooks.
 
+**Sumativa 3 (sección 2.3: estabilidad del modelo final mediante bootstrap)**
+
+- **Para qué la usé:**
+  - Llevar al modelo logístico el *bootstrap* que apliqué en S2: remuestreo estratificado, reajuste del modelo y comparación con los intervalos de Wald.
+  - Escribir el módulo `analysis.model_bootstrap`, sus pruebas automatizadas, la figura de *odds ratios* y las celdas de la sección 2.3 del notebook maestro.
+  - Redactar el borrador de la sección 2.3 del informe en LaTeX.
+- **Qué hice yo:** definí el criterio para declarar inestable un parámetro, decidí usar las 10.000 remuestras completas y no evaluar el intercepto, y revisé la lectura de los resultados y su relación con S2.
+- **Cómo lo validé:** revisé que las cifras de la tabla y de la figura del informe coincidieran con las salidas del notebook y con `S3/resultados_bootstrap.json`, y que la sección quedara dentro del límite de páginas.
+
 ### Felipe Contreras
 
 **Sumativa 1**

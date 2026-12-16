@@ -11,7 +11,7 @@ Un solo notebook, `Sumativa3_Framingham.ipynb`, con el orden del informe:
 | 1 | Datos faltantes: imputación por regresión y comparación de tres estrategias | Felipe Contreras | Por desarrollar |
 | 2.1 | Preparación de los datos (`src/analysis/preparation.py`) | Pedro Hernández | Lista |
 | 2.2 | Tres modelos logísticos y elección del modelo final (`src/analysis/logistic.py`) | Pedro Hernández | Lista |
-| 2.3 | *Bootstrap* del modelo final | Cristián Cordero | Por desarrollar |
+| 2.3 | *Bootstrap* del modelo final (`src/analysis/model_bootstrap.py`) | Cristián Cordero | Lista |
 | 2.4 | Diagnóstico de supuestos | Pedro Hernández | Lista |
 | 2.5 | Desempeño predictivo y comparación con el programa de S2 | Pedro Hernández | Lista |
 | 3 | Impacto de la imputación en el modelo final | Felipe Contreras | Por desarrollar |

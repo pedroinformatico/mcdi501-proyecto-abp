@@ -1,0 +1,127 @@
+{
+  "remuestras": 10000,
+  "fallidas": 0,
+  "coeficientes": {
+    "const": {
+      "coeficiente": -1.9975074927643743,
+      "Wald inf.": -2.121620755360631,
+      "Wald sup.": -1.8733942301681177,
+      "bootstrap inf.": -2.0835399532596734,
+      "bootstrap sup.": -1.9312546076663843,
+      "error estándar Wald": 0.06332425675943346,
+      "error estándar bootstrap": 0.03843849934721638,
+      "sesgo bootstrap": -0.005690342964052242,
+      "amplitud bootstrap / Wald": 0.6134934430362889,
+      "mismo signo (%)": 100.0,
+      "inestable": false
+    },
+    "age": {
+      "coeficiente": 0.6096032065514417,
+      "Wald inf.": 0.4890956910048866,
+      "Wald sup.": 0.7301107220979969,
+      "bootstrap inf.": 0.49910058570053834,
+      "bootstrap sup.": 0.7276798652619121,
+      "error estándar Wald": 0.06148455609240937,
+      "error estándar bootstrap": 0.058939297479543955,
+      "sesgo bootstrap": 0.002299494847287864,
+      "amplitud bootstrap / Wald": 0.948402589351648,
+      "mismo signo (%)": 100.0,
+      "inestable": false
+    },
+    "log_sysBP": {
+      "coeficiente": 0.41467841776606873,
+      "Wald inf.": 0.3055284010260776,
+      "Wald sup.": 0.5238284345060599,
+      "bootstrap inf.": 0.30203629937481585,
+      "bootstrap sup.": 0.5312130785471443,
+      "error estándar Wald": 0.05568980736429472,
+      "error estándar bootstrap": 0.05872338681047596,
+      "sesgo bootstrap": 0.0016906721205169895,
+      "amplitud bootstrap / Wald": 1.0498247550353377,
+      "mismo signo (%)": 100.0,
+      "inestable": false
+    },
+    "cigsPerDay": {
+      "coeficiente": 0.29490025597342034,
+      "Wald inf.": 0.1872524026582476,
+      "Wald sup.": 0.4025481092885931,
+      "bootstrap inf.": 0.19300562424019993,
+      "bootstrap sup.": 0.4004875898295026,
+      "error estándar Wald": 0.054923383370452356,
+      "error estándar bootstrap": 0.05303237780613616,
+      "sesgo bootstrap": 0.00023930297361296482,
+      "amplitud bootstrap / Wald": 0.9637069351575195,
+      "mismo signo (%)": 100.0,
+      "inestable": false
+    },
+    "glucose": {
+      "coeficiente": 0.1695271242249527,
+      "Wald inf.": 0.08400087594479073,
+      "Wald sup.": 0.2550533725051147,
+      "bootstrap inf.": 0.07385838014454806,
+      "bootstrap sup.": 0.25784563438244296,
+      "error estándar Wald": 0.043636642792817676,
+      "error estándar bootstrap": 0.046622948192020675,
+      "sesgo bootstrap": 8.513130503329247e-05,
+      "amplitud bootstrap / Wald": 1.0756186430345922,
+      "mismo signo (%)": 99.96000000000001,
+      "inestable": false
+    },
+    "male": {
+      "coeficiente": 0.19483699322521458,
+      "Wald inf.": 0.08116962357098491,
+      "Wald sup.": 0.30850436287944427,
+      "bootstrap inf.": 0.07738535120976685,
+      "bootstrap sup.": 0.31231317532510067,
+      "error estándar Wald": 0.05799462161081703,
+      "error estándar bootstrap": 0.059590041597045444,
+      "sesgo bootstrap": 0.0013391101841450648,
+      "amplitud bootstrap / Wald": 1.033400459736036,
+      "mismo signo (%)": 99.96000000000001,
+      "inestable": false
+    }
+  },
+  "odds_ratios": {
+    "age": {
+      "OR": 2.0323217463283956,
+      "Wald inf.": 1.7664767716257097,
+      "Wald sup.": 2.3381749179742144,
+      "bootstrap inf.": 1.7871571675487168,
+      "bootstrap sup.": 2.3315720747656994,
+      "inestable": false
+    },
+    "log_sysBP": {
+      "OR": 1.287672892437043,
+      "Wald inf.": 1.2047667381805511,
+      "Wald sup.": 1.3762842427250765,
+      "bootstrap inf.": 1.202204283818474,
+      "bootstrap sup.": 1.3824949969867506,
+      "inestable": false
+    },
+    "cigsPerDay": {
+      "OR": 1.2804528187131614,
+      "Wald inf.": 1.1699640101343622,
+      "Wald sup.": 1.4013759455405708,
+      "bootstrap inf.": 1.1756202631778863,
+      "bootstrap sup.": 1.3989574021994282,
+      "inestable": false
+    },
+    "glucose": {
+      "OR": 1.0775210613339967,
+      "Wald inf.": 1.037688499216497,
+      "Wald sup.": 1.1188826304762853,
+      "bootstrap inf.": 1.0330635286349867,
+      "bootstrap sup.": 1.1202594420476788,
+      "inestable": false
+    },
+    "male": {
+      "OR": 1.4816614806188786,
+      "Wald inf.": 1.1779707205608991,
+      "Wald sup.": 1.8636462730622114,
+      "bootstrap inf.": 1.169009603655939,
+      "bootstrap sup.": 1.8780251682414366,
+      "inestable": false
+    }
+  },
+  "inestables": []
+}
