@@ -1,0 +1,30 @@
+[22:54:01] Ejecución completa del proyecto · Python 3.14.6
+[22:54:01] == Entorno: scripts/check_environment.py
+[22:54:01]    Python 3.14.6 (ok)
+[22:54:01]      ok  numpy==2.5.4 (instalado: 2.5.4)
+[22:54:01]      ok  pandas==3.1.0 (instalado: 3.1.0)
+[22:54:01]      ok  matplotlib==3.11.2 (instalado: 3.11.2)
+[22:54:01]      ok  scipy==1.18.1 (instalado: 1.18.1)
+[22:54:01]      ok  statsmodels==0.15.0 (instalado: 0.15.0)
+[22:54:01]      ok  scikit-learn==1.10.0 (instalado: 1.10.0)
+[22:54:01]      ok  jupyterlab==4.6.5 (instalado: 4.6.5)
+[22:54:01]      ok  ipykernel==7.4.0 (instalado: 7.4.0)
+[22:54:01]      ok  nbconvert==7.17.2 (instalado: 7.17.2)
+[22:54:01]      ok  nbclient==0.11.0 (instalado: 0.11.0)
+[22:54:01]      ok  nbformat==5.11.1 (instalado: 5.11.1)
+[22:54:01]      ok  pytest==9.2.0 (instalado: 9.2.0)
+[22:54:01]    Entorno verificado: todas las dependencias coinciden.
+[22:54:01]    -> OK (0.1 s)
+[22:54:01] == Pruebas: -m pytest -q
+[22:54:09]    ........................................................................ [ 83%]
+[22:54:09]    ..............                                                           [100%]
+[22:54:09]    86 passed in 7.26s
+[22:54:09]    -> OK (7.9 s)
+[22:54:09] == Notebook S1/Sumativa1_Framingham.ipynb
+[22:54:14]    -> OK: 26 celdas de código ejecutadas (4.6 s)
+[22:54:14] == Notebook S2/Sumativa2_Framingham.ipynb
+[22:54:26]    -> OK: 17 celdas de código ejecutadas (12.4 s)
+[22:54:26] == Notebook S3/Sumativa3_Framingham.ipynb
+[22:54:41]    -> OK: 21 celdas de código ejecutadas (15.3 s)
+
+[22:54:41] Resumen: 5/5 pasos correctos

@@ -8,16 +8,16 @@ Un solo notebook, `Sumativa3_Framingham.ipynb`, con el orden del informe:
 
 | Sección | Contenido | Responsable | Estado |
 |---|---|---|---|
-| 1 | Datos faltantes: imputación por regresión y comparación de tres estrategias | Felipe Contreras | Por desarrollar |
+| 1 | Datos faltantes: imputación por regresión y comparación de tres estrategias | Felipe Contreras | Lista |
 | 2.1 | Preparación de los datos (`src/analysis/preparation.py`) | Pedro Hernández | Lista |
 | 2.2 | Tres modelos logísticos y elección del modelo final (`src/analysis/logistic.py`) | Pedro Hernández | Lista |
-| 2.3 | *Bootstrap* del modelo final | Cristián Cordero | Por desarrollar |
+| 2.3 | *Bootstrap* del modelo final (`src/analysis/model_bootstrap.py`) | Cristián Cordero | Lista |
 | 2.4 | Diagnóstico de supuestos | Pedro Hernández | Lista |
 | 2.5 | Desempeño predictivo y comparación con el programa de S2 | Pedro Hernández | Lista |
-| 3 | Impacto de la imputación en el modelo final | Felipe Contreras | Por desarrollar |
-| 4 | Síntesis, informe final y video | Equipo | Por desarrollar |
+| 3 | Impacto de la imputación en el modelo final | Felipe Contreras | Lista |
+| 4 | Síntesis, informe final y video | Equipo | Lista |
 
-Las secciones 2.1 a 2.5 usan por ahora la imputación simple (mediana y moda). Al integrar la sección 1 se cambia el conjunto de datos en un solo lugar del notebook (`MODEL_DATASET`) y se vuelve a ejecutar.
+Las secciones 2.1 a 2.5 usan imputación por regresión de las cinco variables numéricas con faltantes; las categóricas se completan por moda. Todos los parámetros de imputación se aprenden solo en entrenamiento. La estrategia principal se elige en un solo lugar del notebook (`MODEL_DATASET`).
 
 ## Cómo se actualiza el informe
 

@@ -127,3 +127,33 @@ def plot_screening_curve(y_test, model_probability, pressure, thresholds=(120, 1
     ax.legend(frameon=False, fontsize=8.5, loc="lower right")
     fig.tight_layout()
     return fig
+
+
+def plot_bootstrap_odds_ratios(odds: pd.DataFrame, labels: dict):
+    """*Odds ratios* del modelo final con su intervalo de Wald y su intervalo *bootstrap* (sección 2.3).
+
+    Escala logarítmica en el eje x, para que aumentos y disminuciones del riesgo
+    se lean con la misma distancia al 1.
+    """
+    ordered = odds.sort_values("OR")
+    fig, ax = plt.subplots(figsize=(7.2, 2.7))
+    positions = np.arange(len(ordered))
+    for offset, (low, high, color, name) in zip(
+        (0.13, -0.13),
+        (("Wald inf.", "Wald sup.", MUTED, "Wald (tradicional)"),
+         ("bootstrap inf.", "bootstrap sup.", PRIMARY, "Bootstrap percentil")),
+    ):
+        ax.hlines(positions + offset, ordered[low], ordered[high], color=color, linewidth=2.6, label=name)
+        ax.plot(ordered["OR"], positions + offset, "o", color=color, markersize=4.5)
+    ax.axvline(1, color=REFERENCE, linestyle="--", linewidth=1)
+    ax.set_xscale("log")
+    ticks = [1, 1.25, 1.5, 2, 2.5]
+    ax.set_xticks(ticks)
+    ax.set_xticklabels([f"{t:g}".replace(".", ",") for t in ticks])
+    ax.minorticks_off()
+    ax.set_yticks(positions)
+    ax.set_yticklabels([labels.get(name, name) for name in ordered.index])
+    ax.set_xlabel("Odds ratio (escala logarítmica)")
+    ax.legend(loc="lower right", fontsize=8.5, frameon=False)
+    fig.tight_layout()
+    return fig
