@@ -80,6 +80,7 @@
 \sloppy
 
 \input{cifras_modelos.tex}
+\input{cifras_bootstrap.tex}
 
 \begin{document}
 \pagenumbering{gobble}
@@ -177,7 +178,22 @@ La edad y la presión sistólica conservan en los tres modelos un efecto de tama
 \textbf{El tabaquismo, resuelto.} En S1 el tabaquismo no se asoció con la EC y S2 mostró que la asociación aparecía dentro de cada tramo de edad. El modelo lo confirma y lo explica: sin ajustar, el \textit{odds ratio} de fumar es \orTabacoCrudo\ ($p = \pTabacoCrudo$); ajustado por edad y presión sube a \orTabacoAjustado\ (\orTabacoAjustadoInf\ a \orTabacoAjustadoSup; $p$ \pTabacoAjustado). Quienes fuman son en promedio más jóvenes (\edadFuma\ frente a \edadNoFuma\ años) y la edad ocultaba el efecto. La interacción entre edad y tabaquismo no es significativa ($p = \pInteraccion$): el efecto relativo del tabaco no cambia con la edad.
 
 \subsection{Evaluación de estabilidad mediante bootstrap}
-\pendiente{Cristián Cordero}
+
+Los intervalos de Wald de la Tabla~\ref{tab:final} suponen que cada coeficiente se distribuye normal. Para comprobarlo se aplicó al modelo final el mismo \textit{bootstrap} que en S2 validó los intervalos de S1: \bootRemuestras\ remuestras con reposición del entrenamiento (semilla 42), por separado en casos y no casos para conservar la proporción de EC, reajustando el modelo en cada una (Efron y Tibshirani, 1993). Todas convergieron (\bootFallidas\ fallidas). Con los coeficientes de cada variable se construyó el intervalo percentil al 95\,\%. Un parámetro se considera inestable si su intervalo \textit{bootstrap} cruza el 1 cuando el de Wald no lo hace, si su amplitud difiere en más de 20\,\% o si menos del 97,5\,\% de las remuestras conserva su signo.
+
+\begin{table}[H]
+\centering\small
+\caption{Modelo final: \textit{odds ratios} con intervalos de Wald y \textit{bootstrap} percentil al 95\,\% (\bootRemuestras\ remuestras), en las unidades de la Tabla~\ref{tab:final}. Amplitud: cociente entre la amplitud del intervalo \textit{bootstrap} y la del de Wald.}\label{tab:bootstrap}
+\input{tablas/bootstrap.tex}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{figuras/04_bootstrap_odds_ratios.png}
+\caption{\textit{Odds ratios} del modelo final con su intervalo de Wald y su intervalo \textit{bootstrap}.}\label{fig:bootstrap}
+\end{figure}
+
+Ninguno de los cinco parámetros es inestable (Tabla~\ref{tab:bootstrap} y Figura~\ref{fig:bootstrap}). Los intervalos \textit{bootstrap} miden entre \bootAmplitudMin\ y \bootAmplitudMax\ veces los de Wald, ninguno cruza el 1 y el \bootSignoMin\,\% de las remuestras conserva el signo de cada coeficiente; incluso la glucosa, el efecto más cercano a 1, mantiene su intervalo completo por encima. Los intervalos de Wald del modelo final quedan validados. A diferencia de la $d$ de Cohen en S2, cuyo intervalo \textit{bootstrap} resultó 17\,\% más ancho por la asimetría de la presión, aquí el modelo usa su logaritmo, que corrige esa asimetría.
 
 \subsection{Diagnóstico de supuestos}
 
@@ -250,6 +266,8 @@ Akaike, H. (1974). A new look at the statistical model identification. \textit{I
 Box, G. E. P., y Tidwell, P. W. (1962). Transformation of the independent variables. \textit{Technometrics, 4}(4), 531-550. \url{https://doi.org/10.1080/00401706.1962.10490038}
 
 Dileep. (s.\,f.). \textit{Heart disease prediction using logistic regression} [Conjunto de datos]. Kaggle. \url{https://www.kaggle.com/datasets/dileep070/heart-disease-prediction-using-logistic-regression}
+
+Efron, B., y Tibshirani, R. J. (1993). \textit{An introduction to the bootstrap}. Chapman \& Hall. \url{https://doi.org/10.1201/9780429246593}
 
 Harris, C. R., Millman, K. J., van der Walt, S. J., Gommers, R., Virtanen, P., Cournapeau, D., Wieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., van Kerkwijk, M. H., Brett, M., Haldane, A., del Río, J. F., Wiebe, M., Peterson, P., \ldots\ Oliphant, T. E. (2020). Array programming with NumPy. \textit{Nature, 585}(7825), 357-362. \url{https://doi.org/10.1038/s41586-020-2649-2}
 
