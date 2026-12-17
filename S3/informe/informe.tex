@@ -120,19 +120,21 @@ Repositorio GitHub:  & \proyRepo \\
 Este informe cierra el proyecto sobre el conjunto \textit{Framingham Heart Study} (Dileep, s.\,f.). La Sumativa 1 (S1) describió los datos y encontró que quienes desarrollan enfermedad coronaria (EC) a diez años tienen 13,3 mmHg más de presión sistólica ($d = 0{,}62$). La Sumativa 2 (S2) validó esos resultados con remuestreo y simuló un programa que prioriza solo por presión: con 140 mmHg alcanza al 51,9\,\% de los futuros casos. Esta entrega (S3) responde si un modelo que combine las variables validadas ordena mejor el riesgo que la presión sola. Los resultados previos se leen de \var{S1/resultados\_s1.json} y \var{S2/resultados\_validados.json}; la semilla es 42 en todo el análisis.
 
 % ==================================================================
-\section{Manejo inteligente de datos faltantes}
+\section{Imputación y manejo de faltantes}
+\noindent\textit{Desarrollo: Felipe Contreras.} Esta sección utiliza los resultados de S1 para fundamentar el tratamiento de faltantes y seleccionar la estrategia aplicada a los modelos.
 
 \subsection{Referencia al análisis de faltantes de S1}
-\pendiente{Felipe Contreras}
+S1 registró siete variables con ausencias: glucosa (388; 9,16\,\%), educación (105; 2,48\,\%), antihipertensivos (53; 1,25\,\%), colesterol (50; 1,18\,\%), cigarrillos diarios (29; 0,68\,\%), IMC (19; 0,45\,\%) y pulso (1; 0,02\,\%). La eliminación completa conserva 3.656 de 4.238 personas. En S1, la ausencia no se asoció con el desenlace ($p=0{,}858$); esto no prueba MCAR. Es plausible que dependa de covariables observadas (MAR), y no se puede descartar dependencia del valor no observado (MNAR).
 
 \subsection{Imputación mediante regresión lineal múltiple}
-\pendiente{Felipe Contreras}
+Se ajustaron cinco regresiones lineales, una por variable numérica faltante: glucosa (388 imputaciones), colesterol (50), cigarrillos diarios (29), IMC (19) y pulso (1). Cada ajuste usa solamente filas completas del entrenamiento 70/30 y cuatro predictores elegidos por correlación absoluta en la matriz reconstruida a partir de S1; el desenlace y la prueba no participan. S2 validó la estabilidad de edad y presión sistólica con el desenlace y la relación entre ambas presiones; estas variables se consideran al interpretar, pero esa validación no demuestra estabilidad de todas las correlaciones usadas para imputar. Para glucosa se eligieron diabetes ($r=0{,}635$), presión sistólica (0,135), edad (0,112) e hipertensión (0,077). Con 2.680 filas completas de entrenamiento, $R^2$ ajustado fue 0,408; al ocultar un 20\,\% adicional ($n=536$), el error absoluto medio fue 10,82 mg/dL y el cuadrático medio de raíz 16,79 mg/dL. Los residuos son asimétricos (2,13) y heterocedásticos (Breusch--Pagan, $p<0{,}001$), de modo que la regresión puntual no reproduce toda la incertidumbre. Las otras cuatro regresiones presentaron $R^2$ ajustados entre 0,045 y 0,629; sus diagnósticos completos y errores de validación están en el notebook y el archivo de resultados. Educación y antihipertensivos, categóricas, se imputaron por moda aprendida en entrenamiento.
 
 \subsection{Comparación de estrategias de imputación}
-\pendiente{Felipe Contreras}
+La eliminación reduce la muestra a 3.656 casos; ambas imputaciones retienen 4.238. El notebook compara media, mediana y desviación estándar de las cinco variables numéricas afectadas. En glucosa, la desviación es 23,91 mg/dL en casos completos, 22,87 con mediana y 23,02 con regresión; las otras cuatro variables mantienen medias y desviaciones similares. La correlación glucosa--diabetes pasa de 0,615 en casos completos a 0,606 con mediana y 0,625 con regresión; la de las dos presiones permanece cerca del 0,78 validado en S2. Se elige regresión como estrategia principal por retener toda la muestra y preservar mejor esa relación de S1. La similitud entre estrategias no determina el mecanismo de ausencia; la imputación múltiple sería preferible para inferencia que propague incertidumbre.
 
 % ==================================================================
-\section{Clasificación mediante regresión logística}
+\section{Tres modelos logísticos, diagnóstico y desempeño}
+\noindent\textit{Desarrollo: Pedro Hernández; revisión de resultados: Felipe Contreras.}
 
 \subsection{Preparación de datos informada por S1}
 
@@ -217,13 +219,18 @@ Con el umbral de 0,5 el modelo final detecta al \sensibilidadFinal\ de los futur
 \caption{Futuros casos alcanzados según la fracción de personas priorizada: modelo final frente a la presión sistólica sola.}\label{fig:captacion}
 \end{figure}
 
+\subsection{Revisión de los modelos desde el análisis de faltantes}
+Como revisión de esta sección, se comprobó que los tres modelos emplean el conjunto con imputación por regresión definido en la sección 1 y que la evaluación en prueba no interviene en el ajuste de dicha imputación. El modelo reducido M3 conserva cinco predictores y alcanza un AUC de \aucPruebaFinal\ en prueba; la comparación de la sección 3 muestra que sustituir la regresión por imputación simple cambia el AUC en aproximadamente una milésima, sin alterar el signo de los coeficientes ni la elección interpretativa. Esta revisión vincula el modelamiento de Pedro con el análisis de imputación de Felipe; el ajuste, el diagnóstico y la selección de los tres modelos corresponden a Pedro.
+
 % ==================================================================
-\section{Análisis comparativo del impacto de la imputación}
-\pendiente{Felipe Contreras}
+\section{Impacto de la imputación en el modelo final}
+Se mantuvo la fórmula M3 (edad, logaritmo de presión sistólica, cigarrillos diarios, glucosa y sexo) y se reajustó en los tres conjuntos. Todos los coeficientes conservaron su signo y sus intervalos de Wald al 95\,\% excluyeron cero. Por ejemplo, el coeficiente estandarizado de glucosa fue 0,153 [0,061; 0,245] con eliminación, 0,170 [0,084; 0,255] con imputación simple y 0,178 [0,092; 0,264] con regresión. En prueba, eliminación obtuvo AUC 0,754 y exactitud 0,699; imputación simple, 0,704 y 0,660; regresión, 0,703 y 0,660. La eliminación tiene otra composición muestral y otra partición: su AUC mayor no demuestra que sea mejor para la población completa. Entre imputaciones el rendimiento es prácticamente igual y no cambia la conclusión. Los parámetros de imputación se aprendieron solo de entrenamiento; la prueba no intervino en su ajuste. Para inferencia definitiva convendría imputación múltiple y validación externa.
 
 % ==================================================================
 \section{Informe final integrado}
-\pendiente{Equipo: resumen ejecutivo, discusión y conclusiones, una vez integradas las secciones 1, 2.3 y 3}
+\textbf{Aporte de las secciones de imputación e impacto.} El análisis de S1 identificó que la glucosa concentraba la mayor ausencia (388 registros; 9,16\,\%). A partir de ese hallazgo se compararon eliminación, imputación simple y regresión con parámetros aprendidos solo del entrenamiento. La regresión preservó mejor la asociación glucosa--diabetes y mantuvo las 4.238 personas disponibles. Al reajustar el modelo logístico final con cada estrategia, las asociaciones conservaron su dirección y la discriminación de las dos imputaciones fue prácticamente idéntica (AUC de 0,704 y 0,703 en prueba). Así, la elección de regresión mejora la conservación de información sin alterar la conclusión predictiva. La eliminación produjo un AUC mayor, pero sobre una muestra diferente y reducida, por lo que no se interpreta como superioridad de esa estrategia. La heterocedasticidad de los modelos de imputación y la incertidumbre no propagada por las predicciones puntuales limitan la interpretación inferencial; se recomienda imputación múltiple y validación externa antes de utilizar el modelo para decisiones clínicas.
+
+\pendiente{Equipo: completar resumen ejecutivo y conclusiones integradas después del bootstrap de la sección 2.3}
 
 % ==================================================================
 \section{Presentación del proyecto}
