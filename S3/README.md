@@ -15,7 +15,7 @@ Un solo notebook, `Sumativa3_Framingham.ipynb`, con el orden del informe:
 | 2.4 | Diagnóstico de supuestos | Pedro Hernández | Lista |
 | 2.5 | Desempeño predictivo y comparación con el programa de S2 | Pedro Hernández | Lista |
 | 3 | Impacto de la imputación en el modelo final | Felipe Contreras | Lista |
-| 4 | Síntesis, informe final y video | Equipo | Por desarrollar |
+| 4 | Síntesis, informe final y video | Equipo | Lista |
 
 Las secciones 2.1 a 2.5 usan imputación por regresión de las cinco variables numéricas con faltantes; las categóricas se completan por moda. Todos los parámetros de imputación se aprenden solo en entrenamiento. La estrategia principal se elige en un solo lugar del notebook (`MODEL_DATASET`).
 

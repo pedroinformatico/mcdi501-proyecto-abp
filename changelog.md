@@ -2,6 +2,12 @@
 
 Cambios del proyecto por fase, del más reciente al más antiguo, con el commit donde se pueden verificar.
 
+## [S3] 2026-12-16 · Integración de la entrega
+
+### Cambiado
+- Unidas la imputación por regresión (secciones 1 y 3) y el *bootstrap* del modelo final (sección 2.3). El *bootstrap* se recalculó sobre el conjunto con imputación por regresión: ningún parámetro inestable.
+- Notebook e informe en PDF iguales a los archivos entregados en Canvas; `informe.tex` con el resumen ejecutivo, las conclusiones y el enlace al video.
+
 ## [S3] 2026-12-16 · Estabilidad del modelo final mediante bootstrap (sección 2.3)
 
 ### Agregado
